@@ -46,7 +46,7 @@ a {
   text-decoration: none;
   transition: color vars.$transition-fast;
 
-  &:hover { color: vars.$violet; }
+  &:hover { color: vars.$violet-text; }
 }
 
 img {

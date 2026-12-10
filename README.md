@@ -1,36 +1,35 @@
-# 🚀 Portfolio Personale — Giuseppe | Data Engineer & Senior Risk Manager
+# Giuseppe Gerardi — Portfolio
 
-Benvenuto nel repository del [mio sito web personale e portfolio professionale](https://gg-script-code.github.io/portfolio-giuseppe/). Questo progetto è stato progettato e sviluppato da zero per presentare le mie competenze nell'ambito della **Data Engineering, Risk Governance, Modellistica Quantitativa e Agentic AI**.
+Personal portfolio presenting my work in data engineering, risk governance, quantitative modelling, and agentic AI.
 
----
+**Live site:** https://gg-script-code.github.io/portfolio-giuseppe/
 
-## 🛠️ Stack Tecnologico & Strumenti
+## Pages
 
-Il sito è stato realizzato seguendo rigorose best practice di sviluppo front-end:
-* **HTML5 Semantico**: Struttura delle pagine pulita e ottimizzata per l'accessibilità e la SEO.
-* **Sass (SCSS)**: Architettura modulare dei fogli di stile tramite partials (`_variables`, `_mixins`, `_base`, ecc.) per una manutenibilità avanzata.
-* **Bootstrap 5**: Utilizzato per il sistema di griglie responsive e componenti nativi.
-* **Flexbox & CSS Grid**: Layout avanzati e moderni per la disposizione fluida dei contenuti.
-* **EmailJS**: Integrazione per la gestione dei messaggi dal modulo di contatto senza esporre dati sensibili.
-* **Git & GitHub Pages**: Controllo di versione e deployment continuo per la messa online del sito.
+- `index.html` — home page and featured work
+- `about.html` — professional background and approach
+- `projects.html` — four project case studies
+- `cv.html` — HTML curriculum vitae with a downloadable PDF
+- `contact.html` — visual demonstration form; entered data is not sent or stored. Contact me via the LinkedIn link on the page.
 
----
+The home page project cards link directly to their matching case studies in `projects.html`.
 
-## 📁 Struttura del Progetto
+## Technologies
+
+Semantic HTML5, modular Sass/SCSS, distributed CSS, Bootstrap 5 CSS utilities, Flexbox, CSS Grid, and GitHub Pages. The site does not use JavaScript for contact submission.
+
+## Project structure
 
 ```text
-portfolio/
-├── index.html              # Home Page / Hero section & competenze in evidenza
-├── chi-sono.html           # Pagina biografica, filosofia e percorso professionale
-├── progetti.html           # Galleria dei progetti (EpiData-Shield, BioVascular-Sim, ecc.)
-├── cv.html                 # Curriculum Vitae strutturato in HTML semantico
-├── contattami.html         # Form di contatto protetto e integrato con EmailJS
-├── assets/
-│   ├── img/                # Immagini, avatar SVG e risorse grafiche
-│   ├── favicon/            # Icone di navigazione ottimizzate
-│   └── css/
-│       ├── style.scss      # File sorgente Sass principale
-│       ├── style.css       # CSS compilato e minificato
-│       └── _*.scss         # Fogli di stile parziali (moduli SCSS)
-├── README.md               # Documentazione del progetto
-└── .gitignore              # File esclusi dal controllo di versione
+.
+├── index.html
+├── about.html
+├── projects.html
+├── cv.html
+├── contact.html
+├── CV_Giuseppe_Gerardi.pdf
+└── assets/
+    ├── favicon/
+    ├── img/
+    └── css/       # SCSS sources and distributed CSS
+```

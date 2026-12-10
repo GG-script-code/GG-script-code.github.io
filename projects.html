@@ -33,29 +33,41 @@
     <link rel="stylesheet" href="assets/css/style.css">
 </head>
 <body>
+    <a class="skip-link" href="#main-content">Skip to main content</a>
 
     <!-- HEADER / NAVBAR -->
     <header class="site-header">
-        <nav class="navbar navbar-expand-lg navbar-dark py-3">
+        <div class="navbar navbar-dark py-3">
             <div class="container">
                 <a class="navbar-brand" href="index.html">Giuseppe<span>.</span></a>
-                <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
-                    <span class="navbar-toggler-icon"></span>
-                </button>
-                <div class="collapse navbar-collapse" id="navbarNav">
-                    <ul class="navbar-nav ms-auto align-items-center">
+                <nav class="desktop-navigation" aria-label="Main navigation">
+                    <ul class="navbar-nav">
                         <li class="nav-item"><a class="nav-link" href="index.html">Home</a></li>
                         <li class="nav-item"><a class="nav-link" href="about.html">About</a></li>
-                        <li class="nav-item"><a class="nav-link active" href="projects.html">Case Studies</a></li>
+                        <li class="nav-item"><a class="nav-link active" href="projects.html" aria-current="page">Case Studies</a></li>
                         <li class="nav-item"><a class="nav-link" href="cv.html">Resume</a></li>
-                        <li class="nav-item"><a class="nav-link btn-nav-cta ms-lg-3" href="contact.html">Contact</a></li>
+                        <li class="nav-item"><a class="nav-link btn-nav-cta" href="contact.html">Contact</a></li>
                     </ul>
-                </div>
+                </nav>
+                <nav class="mobile-navigation" aria-label="Mobile navigation">
+                <details class="nav-menu">
+                    <summary class="nav-menu__toggle"><span class="nav-menu__icon" aria-hidden="true"></span><span class="nav-menu__label">Menu</span></summary>
+                    <div class="navbar-collapse">
+                    <ul class="navbar-nav">
+                        <li class="nav-item"><a class="nav-link" href="index.html">Home</a></li>
+                        <li class="nav-item"><a class="nav-link" href="about.html">About</a></li>
+                        <li class="nav-item"><a class="nav-link active" href="projects.html" aria-current="page">Case Studies</a></li>
+                        <li class="nav-item"><a class="nav-link" href="cv.html">Resume</a></li>
+                        <li class="nav-item"><a class="nav-link btn-nav-cta" href="contact.html">Contact</a></li>
+                    </ul>
+                    </div>
+                </details>
+                </nav>
             </div>
-        </nav>
+        </div>
     </header>
 
-    <main>
+    <main id="main-content" tabindex="-1">
         <!-- PAGE HEADER -->
         <section class="page-header">
             <div class="container">
@@ -69,97 +81,97 @@
             <div class="container">
                 
                 <!-- CASE STUDY 1 -->
-                <article class="case-study">
+                <article class="case-study" id="epidata-shield">
                     <div class="case-study__header">
-                        <h3>🏥 EpiData-Shield</h3>
+                        <h2>🏥 EpiData-Shield</h2>
                         <span class="tech-badge">Python / HPC / SIRD</span>
                     </div>
                     
                     <div class="case-study__body">
                         <div class="case-box">
-                            <h4>🎯 The Challenge</h4>
+                            <h3>🎯 The Challenge</h3>
                             <p>During the COVID-Pro project, epidemiological data came from heterogeneous regional sources with non-standardized formats. The risk was introducing statistical bias into national reports due to inconsistencies and duplicates.</p>
                         </div>
                         <div class="case-box">
-                            <h4>⚙️ The Architecture</h4>
+                            <h3>⚙️ The Architecture</h3>
                             <p>I designed a Python ETL pipeline for real-time validation. I utilized the HPC infrastructure (INDACO) to process large volumes and implemented a <strong>time-dependent SIRD model</strong> for predictive analysis of viral spread.</p>
                         </div>
                     </div>
 
                     <div class="case-study__result-box">
-                        <h4>🏆 Key Result</h4>
+                        <h3>🏆 Key Result</h3>
                         <p>Scientific publication in IJERPH (Impact Factor 4.6). Validation protocols reduced anomalous data, ensuring scientific reproducibility during a crisis.</p>
                     </div>
                 </article>
 
                 <!-- CASE STUDY 2 -->
-                <article class="case-study">
+                <article class="case-study" id="riskflow-engine">
                     <div class="case-study__header">
-                        <h3>📊 RiskFlow-Engine</h3>
+                        <h2>📊 RiskFlow-Engine</h2>
                         <span class="tech-badge">Python / R Shiny / FINMA</span>
                     </div>
                     
                     <div class="case-study__body">
                         <div class="case-box">
-                            <h4>🎯 The Challenge</h4>
+                            <h3>🎯 The Challenge</h3>
                             <p>At Intesa Sanpaolo (Geneva), the regulatory reporting cycle (stress testing, IRRBB, LCR/NSFR) required days of manual work in Excel/VBA. This prevented risk managers from focusing on strategic analysis.</p>
                         </div>
                         <div class="case-box">
-                            <h4>⚙️ The Architecture</h4>
+                            <h3>⚙️ The Architecture</h3>
                             <p>I engineered an end-to-end pipeline (Python, R, SQL) to automate reporting. I also built an in-house <strong>Incident Management Tool</strong> using R Shiny and Posit Connect, eliminating the need for costly external procurement.</p>
                         </div>
                     </div>
 
                     <div class="case-study__result-box">
-                        <h4>📈 Key Result</h4>
+                        <h3>📈 Key Result</h3>
                         <p>Reduced processing time from days to hours. The internal tool was adopted by over 300 employees, cutting incident follow-up times from days to 30 minutes.</p>
                     </div>
                 </article>
 
                 <!-- CASE STUDY 3 -->
-                <article class="case-study">
+                <article class="case-study" id="agentic-docextract">
                     <div class="case-study__header">
-                        <h3>🤖 Agentic-DocExtract</h3>
+                        <h2>🤖 Agentic-DocExtract</h2>
                         <span class="tech-badge">LangChain / LLM / FINMA</span>
                     </div>
                     
                     <div class="case-study__body">
                         <div class="case-box">
-                            <h4>🎯 The Challenge</h4>
+                            <h3>🎯 The Challenge</h3>
                             <p>Drafting regulatory documentation for FINMA/ECB scenarios requires hours of manual work to ensure terminological consistency and regulatory alignment.</p>
                         </div>
                         <div class="case-box">
-                            <h4>⚙️ The Architecture</h4>
+                            <h3>⚙️ The Architecture</h3>
                             <p>I integrated an LLM layer (LangChain + Python) into the reporting workflow. I implemented a RAG (Retrieval-Augmented Generation) system with ChromaDB to query regulatory documents and automatically extract relevant clauses.</p>
                         </div>
                     </div>
 
                     <div class="case-study__result-box">
-                        <h4>🤖 Key Result</h4>
+                        <h3>🤖 Key Result</h3>
                         <p>Automated generation of narrative commentary with guaranteed traceability (Human-in-the-loop). Drastic reduction in drafting time and elimination of terminological errors.</p>
                     </div>
                 </article>
 
                 <!-- CASE STUDY 4 -->
-                <article class="case-study">
+                <article class="case-study" id="finnova-prometeia-pipeline">
                     <div class="case-study__header">
-                        <h3>🛡️ Finnova -> Prometeia Pipeline</h3>
+                        <h2>🛡️ Finnova -> Prometeia Pipeline</h2>
                         <span class="tech-badge">SQL / Data Governance</span>
                     </div>
                     
                     <div class="case-study__body">
                         <div class="case-box">
-                            <h4>🎯 The Challenge</h4>
+                            <h3>🎯 The Challenge</h3>
                             <p>Data integration from core banking (Finnova) to the ALM/Risk system (Prometeia ERMAS) lacked traceability, jeopardizing compliance with FINMA-required second-line controls.</p>
                         </div>
                         <div class="case-box">
-                            <h4>⚙️ The Architecture</h4>
+                            <h3>⚙️ The Architecture</h3>
                             <p>I redesigned the data lineage on PostgreSQL, implementing systematic validation controls. I created an automated reconciliation framework between front-office positions and regulatory aggregates.</p>
                         </div>
                     </div>
 
                     <div class="case-study__result-box">
-                        <h4>🏅 Key Result</h4>
+                        <h3>🏅 Key Result</h3>
                         <p>Automated reconciliation with an error margin of less than 0.01%, ensuring total data integrity and traceability for IRRBB and liquidity calculations.</p>
                     </div>
                 </article>
@@ -209,6 +221,5 @@
     </footer>
 
     <!-- Bootstrap JS -->
-    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
 </body>
 </html>

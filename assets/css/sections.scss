@@ -40,9 +40,17 @@
 .hero {
   min-height: calc(100vh - vars.$navbar-height);
   @include mx.flex-center;
-  text-align: center;
   padding: vars.$space-5 vars.$space-3;
   background: radial-gradient(circle at center, vars.$navy-light 0%, vars.$navy 100%);
+
+  > .container {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: vars.$space-3;
+    width: fit-content;
+    max-width: 100%;
+  }
 
   &__avatar {
     width: 150px;
@@ -50,10 +58,17 @@
     border-radius: 50%;
     border: 3px solid vars.$violet;
     box-shadow: vars.$shadow-glow-violet;
-    margin-bottom: vars.$space-4;
+    margin-bottom: 0;
+    flex: 0 0 auto;
     transition: transform vars.$transition-base;
     
     &:hover { transform: scale(1.05); }
+  }
+
+  &__content {
+    flex: 0 1 750px;
+    min-width: 0;
+    text-align: left;
   }
 
   &__title {
@@ -72,18 +87,30 @@
     font-size: vars.$fs-lg;
     color: vars.$gray-400;
     max-width: 750px;
-    margin: 0 auto vars.$space-4;
+    margin: 0 0 vars.$space-4;
     line-height: vars.$lh-loose;
   }
 
   &__cta {
-    @include mx.button-variant(vars.$orange, vars.$white, vars.$violet);
+    @include mx.button-variant(vars.$orange, vars.$navy, vars.$violet);
+    &:hover, &:focus-visible { color: vars.$white; }
     padding: vars.$space-2 vars.$space-4;
     border-radius: vars.$radius-full;
     font-weight: vars.$fw-semibold;
     font-size: vars.$fs-lg;
     display: inline-block;
     text-decoration: none;
+  }
+
+  @media (max-width: 767.98px) {
+    > .container {
+      flex-direction: column;
+      gap: vars.$space-3;
+    }
+
+    &__avatar { margin-bottom: 0; }
+    &__content { text-align: center; }
+    &__subtitle { margin-right: auto; margin-left: auto; }
   }
 }
 
@@ -144,7 +171,13 @@
 // PROGETTI (Card Semplice Home)
 // -----------------------------------------------------------------------------
 .projects-grid {
-  @include mx.grid-auto(350px, vars.$space-4);
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: vars.$space-4;
+
+  @media (max-width: 767.98px) {
+    grid-template-columns: 1fr;
+  }
 
   .project-card {
     @include mx.card-dark(vars.$orange);
@@ -173,7 +206,7 @@
       align-items: center;
       gap: vars.$space-1;
       transition: gap vars.$transition-fast;
-      &:hover { color: vars.$violet; gap: vars.$space-2; }
+      &:hover { color: vars.$violet-text; gap: vars.$space-2; }
     }
   }
 }
@@ -197,7 +230,7 @@
     padding-bottom: vars.$space-3;
     margin-bottom: vars.$space-4;
     
-    h3 {
+    h2 {
       color: vars.$white;
       font-family: vars.$font-display;
       font-size: vars.$fs-2xl;
@@ -236,7 +269,7 @@
       padding: vars.$space-4;
       border-left: 3px solid vars.$violet; // Bordino colorato
 
-      h4 {
+      h3 {
         color: vars.$white;
         font-family: vars.$font-display;
         font-size: vars.$fs-lg;
@@ -259,7 +292,7 @@
     border-radius: vars.$radius-md;
     padding: vars.$space-3 vars.$space-4;
 
-    h4 {
+    h3 {
       color: vars.$success; // Titolo verde
       font-family: vars.$font-display;
       font-size: vars.$fs-lg;
@@ -309,7 +342,8 @@
   h2 { font-family: vars.$font-display; font-size: vars.$fs-3xl; color: vars.$white; margin-bottom: vars.$space-2; }
   p { color: vars.$gray-400; margin-bottom: vars.$space-4; font-size: vars.$fs-lg; }
   .btn-cta {
-    @include mx.button-variant(vars.$orange, vars.$white, vars.$violet);
+    @include mx.button-variant(vars.$orange, vars.$navy, vars.$violet);
+    &:hover, &:focus-visible { color: vars.$white; }
     padding: vars.$space-2 vars.$space-5;
     border-radius: vars.$radius-full;
     font-weight: vars.$fw-bold;
@@ -388,16 +422,53 @@
   background-color: vars.$navy-light;
   padding: vars.$space-5;
   border-radius: vars.$radius-lg;
-  border: 1px solid vars.$violet;
+  border: 1px solid vars.$border-contrast;
 
   .form-group { margin-bottom: vars.$space-3; }
   label { display: block; margin-bottom: vars.$space-1; color: vars.$white; font-weight: vars.$fw-medium; }
   input, textarea {
-    width: 100%; padding: vars.$space-2; background-color: vars.$navy; border: 1px solid vars.$gray-700; border-radius: vars.$radius-md; color: vars.$white; font-family: vars.$font-body;
+    width: 100%; padding: vars.$space-2; background-color: vars.$navy; border: 1px solid vars.$border-contrast; border-radius: vars.$radius-md; color: vars.$white; font-family: vars.$font-body;
     &:focus { outline: none; border-color: vars.$orange; box-shadow: 0 0 0 3px rgba(vars.$orange, 0.2); }
   }
   .btn-submit {
-    @include mx.button-variant(vars.$orange, vars.$white, vars.$violet);
+    @include mx.button-variant(vars.$orange, vars.$navy, vars.$violet);
+    &:hover, &:focus-visible { color: vars.$white; }
     width: 100%; padding: vars.$space-2; border-radius: vars.$radius-md; font-weight: vars.$fw-bold; font-size: vars.$fs-lg;
   }
+}
+
+.contact-form__notice,
+.contact-alternative {
+  max-width: 600px;
+  margin-right: auto;
+  margin-left: auto;
+}
+
+.contact-alternative {
+  margin-top: vars.$space-3;
+  padding: vars.$space-4;
+  background-color: vars.$navy-light;
+  border: 1px solid vars.$border-contrast;
+  border-radius: vars.$radius-lg;
+
+  h2 { margin-bottom: vars.$space-1; font-size: vars.$fs-xl; }
+  p { margin-bottom: vars.$space-2; color: vars.$gray-100; }
+
+  &__link {
+    display: inline-block;
+    padding: vars.$space-2 vars.$space-3;
+    background-color: vars.$orange;
+    border-radius: vars.$radius-md;
+    color: vars.$navy;
+    font-weight: vars.$fw-bold;
+    text-decoration: none;
+
+    &:hover { background-color: vars.$violet; color: vars.$white; }
+    &:focus-visible { outline: 3px solid vars.$white; outline-offset: 3px; }
+  }
+}
+
+@media (max-width: 575.98px) {
+  .contact-form { padding: vars.$space-3; }
+  .contact-alternative { padding: vars.$space-3; }
 }

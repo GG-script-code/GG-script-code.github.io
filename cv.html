@@ -38,6 +38,8 @@
             color: #FF7A00;
             font-family: 'Poppins', sans-serif;
             font-size: 1.4rem;
+            font-weight: normal;
+            line-height: inherit;
             border-bottom: 2px solid rgba(108, 74, 182, 0.3);
             padding-bottom: 0.5rem;
             margin-bottom: 1.5rem;
@@ -68,7 +70,7 @@
         }
         .cv-date {
             font-size: 0.85rem;
-            color: #6C4AB6;
+            color: #F5F7FA;
             font-weight: 600;
             margin-bottom: 0.5rem;
             display: block;
@@ -76,29 +78,41 @@
     </style>
 </head>
 <body>
+    <a class="skip-link" href="#main-content">Skip to main content</a>
 
     <!-- HEADER / NAVBAR -->
     <header class="site-header">
-        <nav class="navbar navbar-expand-lg navbar-dark py-3">
+        <div class="navbar navbar-dark py-3">
             <div class="container">
                 <a class="navbar-brand" href="index.html">Giuseppe<span>.</span></a>
-                <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
-                    <span class="navbar-toggler-icon"></span>
-                </button>
-                <div class="collapse navbar-collapse" id="navbarNav">
-                    <ul class="navbar-nav ms-auto align-items-center">
+                <nav class="desktop-navigation" aria-label="Main navigation">
+                    <ul class="navbar-nav">
                         <li class="nav-item"><a class="nav-link" href="index.html">Home</a></li>
                         <li class="nav-item"><a class="nav-link" href="about.html">About</a></li>
                         <li class="nav-item"><a class="nav-link" href="projects.html">Case Studies</a></li>
-                        <li class="nav-item"><a class="nav-link active" href="cv.html">Resume</a></li>
-                        <li class="nav-item"><a class="nav-link btn-nav-cta ms-lg-3" href="contact.html">Contact</a></li>
+                        <li class="nav-item"><a class="nav-link active" href="cv.html" aria-current="page">Resume</a></li>
+                        <li class="nav-item"><a class="nav-link btn-nav-cta" href="contact.html">Contact</a></li>
                     </ul>
-                </div>
+                </nav>
+                <nav class="mobile-navigation" aria-label="Mobile navigation">
+                <details class="nav-menu">
+                    <summary class="nav-menu__toggle"><span class="nav-menu__icon" aria-hidden="true"></span><span class="nav-menu__label">Menu</span></summary>
+                    <div class="navbar-collapse">
+                    <ul class="navbar-nav">
+                        <li class="nav-item"><a class="nav-link" href="index.html">Home</a></li>
+                        <li class="nav-item"><a class="nav-link" href="about.html">About</a></li>
+                        <li class="nav-item"><a class="nav-link" href="projects.html">Case Studies</a></li>
+                        <li class="nav-item"><a class="nav-link active" href="cv.html" aria-current="page">Resume</a></li>
+                        <li class="nav-item"><a class="nav-link btn-nav-cta" href="contact.html">Contact</a></li>
+                    </ul>
+                    </div>
+                </details>
+                </nav>
             </div>
-        </nav>
+        </div>
     </header>
 
-    <main>
+    <main id="main-content" tabindex="-1">
         <!-- PAGE HEADER -->
         <section class="page-header">
             <div class="container">
@@ -106,7 +120,7 @@
                 <p>Senior Risk Manager | IRRBB & Liquidity Risk | Quantitative Analyst</p>
                 
                 <!-- Download PDF Button -->
-                <a href="CV_Giuseppe_Gerardi.pdf" download class="btn-cta mt-4" style="display: inline-block; background-color: #FF7A00; color: white; padding: 12px 30px; border-radius: 50px; font-weight: 600; text-decoration: none; border: 2px solid transparent; transition: all 0.3s;">
+                <a href="CV_Giuseppe_Gerardi.pdf" download class="btn-cta mt-4" style="display: inline-block; background-color: #FF7A00; color: #0A1F3D; padding: 12px 30px; border-radius: 50px; font-weight: 600; text-decoration: none; border: 2px solid transparent; transition: all 0.3s;">
                     <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" class="bi bi-download" viewBox="0 0 16 16" style="margin-right: 8px; margin-bottom: 2px;">
                         <path d="M.5 9.9a.5.5 0 0 1 .5.5v2.5a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1v-2.5a.5.5 0 0 1 1 0v2.5a2 2 0 0 1-2 2H2a2 2 0 0 1-2-2v-2.5a.5.5 0 0 1 .5-.5z"/>
                         <path d="M7.646 11.854a.5.5 0 0 0 .708 0l3-3a.5.5 0 0 0-.708-.708L8.5 10.293V1.5a.5.5 0 0 0-1 0v8.793L5.354 8.146a.5.5 0 1 0-.708.708l3 3z"/>
@@ -123,18 +137,18 @@
                 <div class="row">
                     <!-- Left Column (Contact, Education, Languages) -->
                     <div class="col-lg-4 mb-5">
-                        <div class="cv-section-title mt-0">Contact</div>
+                        <h2 class="cv-section-title mt-0">Contact</h2>
                         <p style="color: #A0AEC0; font-size: 0.9rem; margin-bottom: 0.5rem;">Geneva, Switzerland</p>
                         <p style="color: #A0AEC0; font-size: 0.9rem; margin-bottom: 0.5rem;">
                             <a href="https://linkedin.com/in/giuseppegerardi" target="_blank" style="color: #FF7A00; text-decoration: none;">linkedin.com/in/giuseppegerardi</a>
                         </p>
 
-                        <div class="cv-section-title">Education</div>
+                        <h2 class="cv-section-title">Education</h2>
                         
                         <div class="cv-item">
                             <span class="cv-date">Ongoing (2026 - Expected 2027)</span>
                             <h3>MSc in AI & AI Agents for Business</h3>
-                            <p>Università UniMarconi (in collaboration with start2impact)</p>
+                            <p>UniversitÃ  UniMarconi (in collaboration with start2impact)</p>
                             <p><em>Focus: AI Strategy, Prompt Engineering, RAG, Agentic AI.</em></p>
                         </div>
 
@@ -157,7 +171,7 @@
                             <p>Roma Tre University</p>
                         </div>
 
-                        <div class="cv-section-title">Languages</div>
+                        <h2 class="cv-section-title">Languages</h2>
                         <ul style="list-style: none; padding: 0; color: #A0AEC0; line-height: 1.8; font-size: 0.9rem;">
                             <li><strong style="color: white;">Italian:</strong> Native</li>
                             <li><strong style="color: white;">English:</strong> Fluent (C1)</li>
@@ -168,7 +182,7 @@
                     <!-- Right Column (Experience & Skills) -->
                     <div class="col-lg-8 mb-5">
                         
-                        <div class="cv-section-title mt-0">Professional Experience</div>
+                        <h2 class="cv-section-title mt-0">Professional Experience</h2>
                         
                         <!-- Intesa Sanpaolo -->
                         <div class="cv-item">
@@ -179,11 +193,11 @@
                             <p><strong>Key Achievements:</strong> Migrated the full regulatory reporting cycle from manual Excel/VBA to end-to-end pipelines (Python, R, SQL), cutting processing time from days to hours. Built an in-house Incident Management Tool (R Shiny, Posit Connect) adopted by 300+ employees. Integrated an LLM layer (LangChain) to auto-generate regulatory narrative commentary.</p>
                         </div>
 
-                        <!-- Città Metropolitana -->
+                        <!-- CittÃ  Metropolitana -->
                         <div class="cv-item">
                             <span class="cv-date">May 2021 - December 2022</span>
                             <h3>Data Scientist</h3>
-                            <h4>Città Metropolitana di Milano | Milan, IT</h4>
+                            <h4>CittÃ  Metropolitana di Milano | Milan, IT</h4>
                             <p>Replaced 10+ manual Excel workflows with Python ETL pipelines (Pandas, SQLAlchemy), shifting reporting frequency from monthly to weekly. Translated institutional stakeholder requirements into 3 BI models and interactive dashboards (Python/Tableau) adopted by the Metropolitan Council.</p>
                         </div>
 
@@ -211,14 +225,14 @@
                             <p>Built OCR pipelines (Python Tesseract + regex NLP) for automated structured-data extraction from unstructured travel documents. Conducted Sentiment Analysis on customer experience data (R/RStudio).</p>
                         </div>
 
-                        <div class="cv-section-title">Technical Skills</div>
+                        <h2 class="cv-section-title">Technical Skills</h2>
                         <div style="background: rgba(10,31,61,0.5); padding: 1.5rem; border-radius: 8px; border: 1px solid #2D3748;">
                             <p style="color: #F5F7FA; margin-bottom: 0.5rem;"><strong style="color: #FF7A00;">Programming & Data:</strong> Python (Pandas, NumPy), R (Shiny, tidyverse), Advanced SQL (PostgreSQL, SSMS), NoSQL (MongoDB), Git/GitHub, Informatica PowerCenter, HTML5, CSS3, Sass, Bootstrap.</p>
                             <p style="color: #F5F7FA; margin-bottom: 0.5rem;"><strong style="color: #FF7A00;">Risk Modelling:</strong> IRRBB, LCR, NSFR, VaR, Stressed VaR, IRC, Monte Carlo, Stress Testing, FINMA, ECB, Basel III/CRR, EBA IRRBB Guidelines.</p>
                             <p style="color: #F5F7FA; margin-bottom: 0;"><strong style="color: #FF7A00;">AI & Machine Learning:</strong> LangGraph, LangChain, RAG (ChromaDB), Prompt Engineering, Supervised/Unsupervised ML, Gradient Boosting (XGBoost), NLP, Transformers.</p>
                         </div>
 
-                        <div class="cv-section-title">Certifications & Publications</div>
+                        <h2 class="cv-section-title">Certifications & Publications</h2>
                         <ul style="color: #A0AEC0; padding-left: 1.2rem; line-height: 1.6; font-size: 0.9rem;">
                             <li><strong style="color: white;">Business Analytics in the Age of Generative AI</strong> - London Business School</li>
                             <li><strong style="color: white;">Shiny in Production</strong> - Jumping Rivers Ltd (2023)</li>
@@ -264,6 +278,5 @@
     </footer>
 
     <!-- Bootstrap JS -->
-    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
 </body>
 </html>
