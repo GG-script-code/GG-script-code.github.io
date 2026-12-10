@@ -44,6 +44,9 @@
       li {
         margin-bottom: vars.$space-1;
         a {
+            display: inline-flex;
+            align-items: center;
+            min-height: 44px;
           color: vars.$gray-400;
           text-decoration: none;
           transition: color vars.$transition-fast;

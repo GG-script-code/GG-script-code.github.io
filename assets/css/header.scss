@@ -58,7 +58,7 @@
 .site-header .nav-menu__toggle {
   display: flex;
   align-items: center;
-  gap: vars.$space-2;
+  gap: vars.$space-1;
   min-height: 44px;
   padding: vars.$space-1 vars.$space-2;
   border: 1px solid vars.$gray-700;
@@ -105,6 +105,7 @@
 
 .site-header .nav-link {
   display: block;
+  min-height: 44px;
   padding: vars.$space-1 0;
 }
 
@@ -135,6 +136,9 @@
 }
 
 .navbar-brand {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
   font-family: vars.$font-display;
   font-weight: vars.$fw-bold;
   font-size: vars.$fs-xl;
