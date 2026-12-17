@@ -5,12 +5,12 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     
     <!-- SEO -->
-    <title>About | Giuseppe Gerardi - Senior Risk Manager</title>
-    <meta name="description" content="Discover Giuseppe Gerardi's professional journey: from Scientific Research to Finance (FINMA), and Agentic AI.">
+    <title>About Giuseppe Gerardi | Senior Risk Manager</title>
+    <meta name="description" content="Professional background in quantitative risk, research data, regulatory reporting, and data engineering.">
     
     <!-- Open Graph -->
-    <meta property="og:title" content="About | Giuseppe Gerardi">
-    <meta property="og:description" content="My journey through academic research, risk management, and artificial intelligence.">
+    <meta property="og:title" content="About Giuseppe Gerardi">
+    <meta property="og:description" content="Experience across financial risk, public-sector data science, academic research, and data engineering.">
     <meta property="og:image" content="https://GG-script-code.github.io/assets/img/og-image.jpg">
     <meta property="og:url" content="https://GG-script-code.github.io/about.html">
     <meta property="og:type" content="profile">
@@ -40,28 +40,43 @@
         <div class="navbar navbar-dark py-3">
             <div class="container">
                 <a class="navbar-brand" href="index.html">Giuseppe<span>.</span></a>
-                <nav class="desktop-navigation" aria-label="Main navigation">
-                    <ul class="navbar-nav">
-                        <li class="nav-item"><a class="nav-link" href="index.html">Home</a></li>
-                        <li class="nav-item"><a class="nav-link active" href="about.html" aria-current="page">About</a></li>
-                        <li class="nav-item"><a class="nav-link" href="projects.html">Case Studies</a></li>
-                        <li class="nav-item"><a class="nav-link" href="cv.html">Resume</a></li>
-                        <li class="nav-item"><a class="nav-link btn-nav-cta" href="contact.html">Contact</a></li>
+<!--
+  Navigation architecture:
+  Separate desktop and mobile navigation lists are intentionally maintained
+  to support different responsive behaviours without JavaScript.
+
+  The desktop navigation must remain permanently visible, while the mobile
+  navigation uses the native HTML <details>/<summary> disclosure mechanism.
+
+  A single list nested inside <details> cannot satisfy both requirements:
+  browsers hide its content whenever <details> is closed, regardless of
+  CSS layout rules.
+
+  This controlled duplication is therefore intentional. Both navigation
+  lists must maintain identical links, order, destinations and current-page
+  indicators. CSS ensures that only the appropriate navigation is displayed
+  at each breakpoint.
+-->
+                <nav class="site-navigation site-navigation--desktop" aria-label="Main navigation, desktop">
+                    <ul class="navbar-nav" id="desktop-navigation-links">
+                            <li class="nav-item"><a class="nav-link" href="index.html">Home</a></li>
+                            <li class="nav-item"><a class="nav-link active" href="about.html" aria-current="page">About</a></li>
+                            <li class="nav-item"><a class="nav-link" href="projects.html">Case Studies</a></li>
+                            <li class="nav-item"><a class="nav-link" href="cv.html">Resume</a></li>
+                            <li class="nav-item"><a class="nav-link btn-nav-cta" href="contact.html">Contact</a></li>
                     </ul>
                 </nav>
-                <nav class="mobile-navigation" aria-label="Mobile navigation">
-                <details class="nav-menu">
-                    <summary class="nav-menu__toggle"><span class="nav-menu__icon" aria-hidden="true"></span><span class="nav-menu__label">Menu</span></summary>
-                    <div class="navbar-collapse">
-                    <ul class="navbar-nav">
-                        <li class="nav-item"><a class="nav-link" href="index.html">Home</a></li>
-                        <li class="nav-item"><a class="nav-link active" href="about.html" aria-current="page">About</a></li>
-                        <li class="nav-item"><a class="nav-link" href="projects.html">Case Studies</a></li>
-                        <li class="nav-item"><a class="nav-link" href="cv.html">Resume</a></li>
-                        <li class="nav-item"><a class="nav-link btn-nav-cta" href="contact.html">Contact</a></li>
+                <nav class="site-navigation site-navigation--mobile" aria-label="Main navigation, mobile">
+                    <details class="nav-menu">
+                        <summary class="nav-menu__toggle" aria-controls="mobile-navigation-links"><span class="nav-menu__icon" aria-hidden="true"></span><span class="nav-menu__label">Menu</span></summary>
+                    <ul class="navbar-nav" id="mobile-navigation-links">
+                            <li class="nav-item"><a class="nav-link" href="index.html">Home</a></li>
+                            <li class="nav-item"><a class="nav-link active" href="about.html" aria-current="page">About</a></li>
+                            <li class="nav-item"><a class="nav-link" href="projects.html">Case Studies</a></li>
+                            <li class="nav-item"><a class="nav-link" href="cv.html">Resume</a></li>
+                            <li class="nav-item"><a class="nav-link btn-nav-cta" href="contact.html">Contact</a></li>
                     </ul>
-                    </div>
-                </details>
+                    </details>
                 </nav>
             </div>
         </div>
@@ -72,85 +87,90 @@
         <section class="page-header">
             <div class="container">
                 <h1>About <span>Me</span></h1>
-                <p>True value lies in the architecture that makes information transparent, secure, and immediately actionable.</p>
+                <p>Professional experience across risk management, research data, and data engineering, with a focus on traceable and decision-ready information.</p>
             </div>
         </section>
 
         <!-- BIO & STORY -->
         <section class="section">
-            <div class="container" style="max-width: 900px;">
+            <div class="container about-story__container">
                 
                 <div class="mb-5">
-                    <h2 class="section__title" style="text-align: left; margin-bottom: 1.5rem;">My <span>Journey</span></h2>
-                    <p style="font-size: 1.125rem; color: #F5F7FA; line-height: 1.8; margin-bottom: 1rem;">
-                        I am a <strong>Senior Risk Manager</strong> and <strong>Data Engineer</strong> based in Geneva. My professional trajectory lies at the intersection of academic scientific research, the private financial sector, and complex administrative management.
+                    <h2 class="section__title about-story__section-title about-story__section-title--journey">My <span>Journey</span></h2>
+                    <p class="about-story__lead">
+                        I am a <strong>Senior Risk Manager</strong> based in Geneva. My experience spans financial risk, public-sector data science, and academic research.
                     </p>
-                    <p style="font-size: 1.125rem; color: #A0AEC0; line-height: 1.8;">
-                        I design and engineer the entire data lifecycle: from cleaning and validating raw flows to building automated ETL/ELT pipelines, up to quantitative modeling and creating executive dashboards for decision support. My goal is to transform data "noise" into structured, compliant, and predictive information.
+                    <p class="about-story__summary">
+                        I design and engineer the data lifecycle: cleaning and validating source data, developing automated ETL/ELT pipelines, applying quantitative modelling, and creating executive dashboards for decision support. My aim is to turn complex data into structured, compliant, and decision-ready information.
                     </p>
                 </div>
 
                 <!-- TIMELINE -->
-                <h2 class="section__title" style="text-align: left; font-size: 1.75rem; margin: 3rem 0 2rem;">Key <span>Experiences</span></h2>
+                <h2 class="section__title about-story__section-title about-story__section-title--experience">Professional <span>Experience</span></h2>
                 <div class="timeline">
                     <div class="timeline__item timeline__item--right">
                         <h3>Intesa Sanpaolo Wealth Management Suisse</h3>
-                        <p style="color: #FF7A00; font-weight: 600; margin-bottom: 4px;">Senior Risk Manager (Geneva, 2023 - Present)</p>
-                        <p>Risk Models (IRRBB, LCR, NSFR), regulatory reporting automation, and Data Governance for FINMA/ECB compliance.</p>
+                        <p class="timeline__role">Senior Risk Manager (Geneva, Jan 2023 – Present)</p>
+                        <p>Risk models, regulatory reporting automation, and data governance for FINMA/ECB-related processes, including Finnova-to-Prometeia data integration and second-line controls.</p>
                     </div>
                     <div class="timeline__item timeline__item--left">
                         <h3>Città Metropolitana di Milano</h3>
-                        <p style="color: #FF7A00; font-weight: 600; margin-bottom: 4px;">Data Scientist (Milan, 2021 - 2022)</p>
-                        <p>Workflow automation (Python ETL), dashboard creation for the Metropolitan Council, and Data Quality frameworks.</p>
+                        <p class="timeline__role">Data Scientist (Milan, May 2021 – Dec 2022)</p>
+                        <p>Python ETL automation, BI dashboards for the Metropolitan Council, and data-quality frameworks for public datasets.</p>
                     </div>
                     <div class="timeline__item timeline__item--right">
                         <h3>University of Milan</h3>
-                        <p style="color: #FF7A00; font-weight: 600; margin-bottom: 4px;">Data Manager & Quantitative Analyst (Milan, 2019 - 2021)</p>
-                        <p>Developed the COVID-Pro project (SIRD model), HPC management (INDACO), and scientific publication in IJERPH.</p>
+                        <p class="timeline__role">Data Manager & Quantitative Analyst (Milan, Oct 2019 – Apr 2021)</p>
+                        <p>Managed research data and quality, supported the INDACO HPC environment, and contributed to the COVID-Pro time-dependent SIRD model and IJERPH publication.</p>
                     </div>
                     <div class="timeline__item timeline__item--left">
-                        <h3>SDG Group & American Express GBT</h3>
-                        <p style="color: #FF7A00; font-weight: 600; margin-bottom: 4px;">Data Engineering Consultant (Milan, 2018 - 2019)</p>
-                        <p>Developed enterprise ETL pipelines (Informatica, IBM Netezza) and NLP modules for document data extraction.</p>
+                        <h3>SDG Group</h3>
+                        <p class="timeline__role">Data Engineering Consultant (Milan, Nov 2018 – Sep 2019)</p>
+                        <p>Developed Informatica PowerCenter ETL pipelines on IBM Netezza and NLP modules for anomaly-ticket classification.</p>
+                    </div>
+                    <div class="timeline__item timeline__item--right">
+                        <h3>UVET American Express Global Business Travel</h3>
+                        <p class="timeline__role">Data Scientist &amp; Analyst (Milan, Sep 2018 – Nov 2018)</p>
+                        <p>Built OCR and NLP workflows for travel-document data extraction and conducted customer-experience sentiment analysis.</p>
                     </div>
                 </div>
 
                 <!-- VALUES & PHILOSOPHY -->
-                <h2 class="section__title" style="text-align: left; font-size: 1.75rem; margin: 4rem 0 2rem;">Approach & <span>Philosophy</span></h2>
-                <div class="services-grid" style="margin-bottom: 3rem;">
-                    <div class="service-card" style="text-align: left; padding: 2rem;">
-                        <h3 style="color: #FF7A00; font-size: 1.2rem; margin-bottom: 0.5rem;">Scientific Rigor</h3>
-                        <p style="color: #A0AEC0; font-size: 0.9rem;">Data integrity as an absolute prerequisite. Traceability, bias elimination, and application of privacy standards (GDPR/LPD).</p>
+                <h2 class="section__title about-story__section-title about-story__section-title--approach">Approach &amp; <span>Principles</span></h2>
+                <div class="services-grid about-story__values">
+                    <div class="service-card service-card--approach">
+                        <h3 class="service-card__approach-title">Scientific Rigour</h3>
+                        <p class="service-card__approach-text">Data integrity is a core prerequisite. I focus on traceability, identifying and addressing sources of bias, and applying privacy standards including GDPR and Switzerland’s LPD.</p>
                     </div>
-                    <div class="service-card" style="text-align: left; padding: 2rem;">
-                        <h3 style="color: #FF7A00; font-size: 1.2rem; margin-bottom: 0.5rem;">Pragmatism</h3>
-                        <p style="color: #A0AEC0; font-size: 0.9rem;">Innovation (HPC, Agentic AI) must solve real problems. I avoid unnecessary complexity to focus on operational impact.</p>
+                    <div class="service-card service-card--approach">
+                        <h3 class="service-card__approach-title">Pragmatism</h3>
+                        <p class="service-card__approach-text">I select methods and tools to address the operational problem and avoid unnecessary complexity.</p>
                     </div>
-                    <div class="service-card" style="text-align: left; padding: 2rem;">
-                        <h3 style="color: #FF7A00; font-size: 1.2rem; margin-bottom: 0.5rem;">Business-Tech Bridge</h3>
-                        <p style="color: #A0AEC0; font-size: 0.9rem;">I translate strategic business and research needs into robust data pipelines, ensuring alignment between domain and implementation.</p>
+                    <div class="service-card service-card--approach">
+                        <h3 class="service-card__approach-title">Connecting Business and Technology</h3>
+                        <p class="service-card__approach-text">I translate strategic business and research requirements into robust data pipelines, aligning domain needs with technical implementation.</p>
                     </div>
                 </div>
 
                 <!-- BEYOND CODE & INSIGHTS -->
-                <div style="display: grid; grid-template-columns: 1fr; gap: 2rem; margin-top: 3rem;">
+                <div class="about-story__closing">
                     <div>
-                        <h2 class="section__title" style="text-align: left; font-size: 1.5rem; margin-bottom: 1rem;">Insights & <span>Research</span></h2>
-                        <ul style="list-style: none; padding: 0;">
-                            <li style="margin-bottom: 1rem; border-left: 2px solid #6C4AB6; padding-left: 1rem;">
-                                <a href="https://www.mdpi.com/1660-4601/18/12/6494" target="_blank" rel="noopener" style="color: #F5F7FA; text-decoration: none; font-weight: 600; display: block;">Modeling Provincial COVID-19 Epidemic Data Using an Adjusted Time-Dependent SIRD Model</a>
-                                <span style="color: #A0AEC0; font-size: 0.85rem;">IJERPH (Impact Factor 4.6) | June 2021</span>
+                        <h2 class="section__title about-story__section-title about-story__section-title--subsection">Insights & <span>Research</span></h2>
+                        <ul class="about-story__insights-list">
+                            <li class="about-story__insight">
+                                <a href="https://www.mdpi.com/1660-4601/18/12/6494" target="_blank" rel="noopener" class="about-story__insight-link">Read the COVID-19 SIRD research paper</a>
+                                <span class="about-story__insight-meta">International Journal of Environmental Research and Public Health | June 2021</span>
                             </li>
-                            <li style="margin-bottom: 1rem; border-left: 2px solid #6C4AB6; padding-left: 1rem;">
-                                <a href="https://linkedin.com/in/giuseppegerardi" target="_blank" rel="noopener" style="color: #F5F7FA; text-decoration: none; font-weight: 600; display: block;">Analysis and Insights on FINMA and AI Act (LinkedIn)</a>
-                                <span style="color: #A0AEC0; font-size: 0.85rem;">Sharing insights on RegTech and Governance</span>
+                            <li class="about-story__insight">
+                                <a href="https://linkedin.com/in/giuseppegerardi" target="_blank" rel="noopener" class="about-story__insight-link">FINMA and AI Act insights on LinkedIn (profile)</a>
+                                <span class="about-story__insight-meta">LinkedIn profile with posts on RegTech and governance</span>
                             </li>
                         </ul>
                     </div>
                     <div>
-                        <h2 class="section__title" style="text-align: left; font-size: 1.5rem; margin-bottom: 1rem;">Beyond <span>Code</span></h2>
-                        <p style="color: #A0AEC0; line-height: 1.6;">
-                            Outside of data engineering and mathematical modeling, I am passionate about scientific non-fiction, exploration, and mountain trekking — contexts where discipline, planning, and respect for the environment require the same clarity needed to manage complex systems.
+                        <h2 class="section__title about-story__section-title about-story__section-title--subsection">Beyond <span>Code</span></h2>
+                        <p class="about-story__outside-code">
+                            Outside work, I enjoy scientific non-fiction, exploration, and mountain trekking.
                         </p>
                     </div>
                 </div>
@@ -161,6 +181,44 @@
         <!-- CTA -->
         <section class="container mb-5">
             <div class="cta-section">
-                <h2>Let's work together?</h2>
-                <p>Discover how I can help you structure your data or manage your risk management processes.</p>
-                <a href="contact.html" class
+                <h2>Let's talk</h2>
+                <p>Get in touch to discuss quantitative risk, regulatory data, or data engineering.</p>
+                <a href="contact.html" class="btn-cta">Let's Talk</a>
+            </div>
+        </section>
+    </main>
+
+    <!-- FOOTER -->
+    <footer class="site-footer">
+        <div class="container">
+            <div class="site-footer__grid">
+                <div class="site-footer__brand">
+                    <h3>Giuseppe Gerardi<span>.</span></h3>
+                    <p>Senior Risk Manager working across quantitative risk, data governance, and data engineering.</p>
+                </div>
+                <div class="site-footer__links">
+                    <h4>Navigation</h4>
+                    <ul>
+                        <li><a href="index.html">Home</a></li>
+                        <li><a href="about.html">About</a></li>
+                        <li><a href="projects.html">Case Studies</a></li>
+                        <li><a href="cv.html">CV</a></li>
+                        <li><a href="contact.html">Contact</a></li>
+                    </ul>
+                </div>
+                <div class="site-footer__links">
+                    <h4>Social</h4>
+                    <ul>
+                        <li><a href="https://linkedin.com/in/giuseppegerardi" target="_blank" rel="noopener">LinkedIn</a></li>
+                        <li><a href="https://github.com/GG-script-code" target="_blank" rel="noopener">GitHub</a></li>
+                    </ul>
+                </div>
+            </div>
+            <div class="site-footer__bottom">
+                <p>&copy; 2026 Giuseppe Gerardi. Built with HTML, CSS, and Sass.</p>
+            </div>
+        </div>
+    </footer>
+
+</body>
+</html>

@@ -1,8 +1,8 @@
 # Giuseppe Gerardi — Portfolio
 
-Personal portfolio presenting my work in data engineering, risk governance, quantitative modelling, and agentic AI.
+Personal portfolio showcasing work in quantitative risk, regulatory data governance, data engineering, and applied AI.
 
-**Live site:** https://gg-script-code.github.io/portfolio-giuseppe/
+**Live site:** https://gg-script-code.github.io/
 
 ## Pages
 
@@ -10,13 +10,13 @@ Personal portfolio presenting my work in data engineering, risk governance, quan
 - `about.html` — professional background and approach
 - `projects.html` — four project case studies
 - `cv.html` — HTML curriculum vitae with a downloadable PDF
-- `contact.html` — visual demonstration form; entered data is not sent or stored. Contact me via the LinkedIn link on the page.
+- `contact.html` — working HTML contact form submitted with HTTP POST to the configured Formspree endpoint (`https://formspree.io/f/mgayznbj`). It includes name, email, subject, and message fields. Delivery must still be confirmed through Formspree or email; no test submission has been performed.
 
 The home page project cards link directly to their matching case studies in `projects.html`.
 
 ## Technologies
 
-Semantic HTML5, modular Sass/SCSS, distributed CSS, Bootstrap 5 CSS utilities, Flexbox, CSS Grid, and GitHub Pages. The site does not use JavaScript for contact submission.
+Semantic HTML5, Sass/SCSS, compiled CSS, Bootstrap 5 CSS utilities, Flexbox, CSS Grid, and GitHub Pages. The contact form submits by HTTP POST to Formspree; delivery must be confirmed through Formspree or email. The site does not use JavaScript.
 
 ## Project structure
 

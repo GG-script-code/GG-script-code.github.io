@@ -5,12 +5,12 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     
     <!-- SEO -->
-    <title>Resume | Giuseppe Gerardi - Senior Risk Manager</title>
-    <meta name="description" content="Resume of Giuseppe Gerardi. Senior Risk Manager and Data Engineer with 10+ years of experience.">
+    <title>CV | Giuseppe Gerardi — Senior Risk Manager</title>
+    <meta name="description" content="Senior Risk Manager specialising in quantitative risk, regulatory reporting, and data engineering.">
     
     <!-- Open Graph -->
-    <meta property="og:title" content="Resume | Giuseppe Gerardi">
-    <meta property="og:description" content="Discover my educational background and technical skills.">
+    <meta property="og:title" content="CV | Giuseppe Gerardi">
+    <meta property="og:description" content="Professional experience, education, skills, certifications, publications, and languages.">
     <meta property="og:image" content="https://GG-script-code.github.io/assets/img/og-image.jpg">
     <meta property="og:url" content="https://GG-script-code.github.io/cv.html">
     <meta property="og:type" content="profile">
@@ -32,50 +32,6 @@
     <!-- CSS Compiled -->
     <link rel="stylesheet" href="assets/css/style.css">
     
-    <!-- Local Style for CV -->
-    <style>
-        .cv-section-title {
-            color: #FF7A00;
-            font-family: 'Poppins', sans-serif;
-            font-size: 1.4rem;
-            font-weight: normal;
-            line-height: inherit;
-            border-bottom: 2px solid rgba(108, 74, 182, 0.3);
-            padding-bottom: 0.5rem;
-            margin-bottom: 1.5rem;
-            margin-top: 2rem;
-        }
-        .cv-item {
-            margin-bottom: 1.5rem;
-            position: relative;
-            padding-left: 1rem;
-            border-left: 2px solid #6C4AB6;
-        }
-        .cv-item h3 {
-            color: #FFFFFF;
-            font-size: 1.1rem;
-            font-weight: 600;
-            margin-bottom: 0.2rem;
-        }
-        .cv-item h4 {
-            color: #FF7A00;
-            font-size: 0.95rem;
-            margin-bottom: 0.5rem;
-        }
-        .cv-item p {
-            color: #A0AEC0;
-            font-size: 0.9rem;
-            line-height: 1.5;
-            margin-bottom: 0.5rem;
-        }
-        .cv-date {
-            font-size: 0.85rem;
-            color: #F5F7FA;
-            font-weight: 600;
-            margin-bottom: 0.5rem;
-            display: block;
-        }
-    </style>
 </head>
 <body>
     <a class="skip-link" href="#main-content">Skip to main content</a>
@@ -85,28 +41,43 @@
         <div class="navbar navbar-dark py-3">
             <div class="container">
                 <a class="navbar-brand" href="index.html">Giuseppe<span>.</span></a>
-                <nav class="desktop-navigation" aria-label="Main navigation">
-                    <ul class="navbar-nav">
-                        <li class="nav-item"><a class="nav-link" href="index.html">Home</a></li>
-                        <li class="nav-item"><a class="nav-link" href="about.html">About</a></li>
-                        <li class="nav-item"><a class="nav-link" href="projects.html">Case Studies</a></li>
-                        <li class="nav-item"><a class="nav-link active" href="cv.html" aria-current="page">Resume</a></li>
-                        <li class="nav-item"><a class="nav-link btn-nav-cta" href="contact.html">Contact</a></li>
+<!--
+  Navigation architecture:
+  Separate desktop and mobile navigation lists are intentionally maintained
+  to support different responsive behaviours without JavaScript.
+
+  The desktop navigation must remain permanently visible, while the mobile
+  navigation uses the native HTML <details>/<summary> disclosure mechanism.
+
+  A single list nested inside <details> cannot satisfy both requirements:
+  browsers hide its content whenever <details> is closed, regardless of
+  CSS layout rules.
+
+  This controlled duplication is therefore intentional. Both navigation
+  lists must maintain identical links, order, destinations and current-page
+  indicators. CSS ensures that only the appropriate navigation is displayed
+  at each breakpoint.
+-->
+                <nav class="site-navigation site-navigation--desktop" aria-label="Main navigation, desktop">
+                    <ul class="navbar-nav" id="desktop-navigation-links">
+                            <li class="nav-item"><a class="nav-link" href="index.html">Home</a></li>
+                            <li class="nav-item"><a class="nav-link" href="about.html">About</a></li>
+                            <li class="nav-item"><a class="nav-link" href="projects.html">Case Studies</a></li>
+                            <li class="nav-item"><a class="nav-link active" href="cv.html" aria-current="page">Resume</a></li>
+                            <li class="nav-item"><a class="nav-link btn-nav-cta" href="contact.html">Contact</a></li>
                     </ul>
                 </nav>
-                <nav class="mobile-navigation" aria-label="Mobile navigation">
-                <details class="nav-menu">
-                    <summary class="nav-menu__toggle"><span class="nav-menu__icon" aria-hidden="true"></span><span class="nav-menu__label">Menu</span></summary>
-                    <div class="navbar-collapse">
-                    <ul class="navbar-nav">
-                        <li class="nav-item"><a class="nav-link" href="index.html">Home</a></li>
-                        <li class="nav-item"><a class="nav-link" href="about.html">About</a></li>
-                        <li class="nav-item"><a class="nav-link" href="projects.html">Case Studies</a></li>
-                        <li class="nav-item"><a class="nav-link active" href="cv.html" aria-current="page">Resume</a></li>
-                        <li class="nav-item"><a class="nav-link btn-nav-cta" href="contact.html">Contact</a></li>
+                <nav class="site-navigation site-navigation--mobile" aria-label="Main navigation, mobile">
+                    <details class="nav-menu">
+                        <summary class="nav-menu__toggle" aria-controls="mobile-navigation-links"><span class="nav-menu__icon" aria-hidden="true"></span><span class="nav-menu__label">Menu</span></summary>
+                    <ul class="navbar-nav" id="mobile-navigation-links">
+                            <li class="nav-item"><a class="nav-link" href="index.html">Home</a></li>
+                            <li class="nav-item"><a class="nav-link" href="about.html">About</a></li>
+                            <li class="nav-item"><a class="nav-link" href="projects.html">Case Studies</a></li>
+                            <li class="nav-item"><a class="nav-link active" href="cv.html" aria-current="page">Resume</a></li>
+                            <li class="nav-item"><a class="nav-link btn-nav-cta" href="contact.html">Contact</a></li>
                     </ul>
-                    </div>
-                </details>
+                    </details>
                 </nav>
             </div>
         </div>
@@ -117,128 +88,123 @@
         <section class="page-header">
             <div class="container">
                 <h1>Curriculum <span>Vitae</span></h1>
-                <p>Senior Risk Manager | IRRBB & Liquidity Risk | Quantitative Analyst</p>
+                <p>Senior Risk Manager | Quantitative Risk &amp; Data Engineering</p>
+                <p>IRRBB, liquidity risk, regulatory data governance, and applied AI</p>
                 
                 <!-- Download PDF Button -->
-                <a href="CV_Giuseppe_Gerardi.pdf" download class="btn-cta mt-4" style="display: inline-block; background-color: #FF7A00; color: #0A1F3D; padding: 12px 30px; border-radius: 50px; font-weight: 600; text-decoration: none; border: 2px solid transparent; transition: all 0.3s;">
-                    <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" class="bi bi-download" viewBox="0 0 16 16" style="margin-right: 8px; margin-bottom: 2px;">
+                <a href="CV_Giuseppe_Gerardi.pdf" download class="btn-cta mt-4 cv-download">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" class="bi bi-download cv-download__icon" viewBox="0 0 16 16">
                         <path d="M.5 9.9a.5.5 0 0 1 .5.5v2.5a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1v-2.5a.5.5 0 0 1 1 0v2.5a2 2 0 0 1-2 2H2a2 2 0 0 1-2-2v-2.5a.5.5 0 0 1 .5-.5z"/>
                         <path d="M7.646 11.854a.5.5 0 0 0 .708 0l3-3a.5.5 0 0 0-.708-.708L8.5 10.293V1.5a.5.5 0 0 0-1 0v8.793L5.354 8.146a.5.5 0 1 0-.708.708l3 3z"/>
                     </svg>
-                    Download CV in PDF
+                    Download the English CV (PDF)
                 </a>
             </div>
         </section>
 
         <!-- CV CONTENT -->
         <section class="section">
-            <div class="container" style="max-width: 1000px;">
+            <div class="container cv-container">
                 
                 <div class="row">
-                    <!-- Left Column (Contact, Education, Languages) -->
                     <div class="col-lg-4 mb-5">
                         <h2 class="cv-section-title mt-0">Contact</h2>
-                        <p style="color: #A0AEC0; font-size: 0.9rem; margin-bottom: 0.5rem;">Geneva, Switzerland</p>
-                        <p style="color: #A0AEC0; font-size: 0.9rem; margin-bottom: 0.5rem;">
-                            <a href="https://linkedin.com/in/giuseppegerardi" target="_blank" style="color: #FF7A00; text-decoration: none;">linkedin.com/in/giuseppegerardi</a>
-                        </p>
+                        <p class="cv-contact__meta">Geneva, Switzerland</p>
+                        <p class="cv-contact__meta"><a href="https://linkedin.com/in/giuseppegerardi" target="_blank" rel="noopener" class="cv-contact__link">linkedin.com/in/giuseppegerardi</a></p>
 
                         <h2 class="cv-section-title">Education</h2>
-                        
                         <div class="cv-item">
-                            <span class="cv-date">Ongoing (2026 - Expected 2027)</span>
-                            <h3>MSc in AI & AI Agents for Business</h3>
-                            <p>UniversitÃ  UniMarconi (in collaboration with start2impact)</p>
-                            <p><em>Focus: AI Strategy, Prompt Engineering, RAG, Agentic AI.</em></p>
+                            <span class="cv-date">May 2026 – Present | Expected 2027</span>
+                            <h3>MSc in AI &amp; AI Agents for Business</h3>
+                            <p>Università degli Studi Guglielmo Marconi (UniMarconi Torino), in collaboration with start2impact</p>
+                            <p>Accredited Executive Master featuring 27 real-world enterprise projects.</p>
+                            <p><em>Focus: AI strategy, prompt engineering, RAG, autonomous agents, Python, SQL, NumPy, and Tableau.</em></p>
                         </div>
-
                         <div class="cv-item">
-                            <span class="cv-date">2022 - 2023</span>
+                            <span class="cv-date">2022 – 2023</span>
                             <h3>Master in ICT Management</h3>
                             <p>University of Milan-Bicocca</p>
                         </div>
-
                         <div class="cv-item">
                             <span class="cv-date">2018</span>
-                            <h3>2nd Level Master in Data Science</h3>
+                            <h3>MSc in Data Science for Economics, Business and Finance</h3>
                             <p>University of Milan</p>
-                            <p><em>Economics, Business, and Finance. Specialization in Machine Learning.</em></p>
+                            <p>Credential title also recorded as “2nd Level Master in Data Science”.</p>
+                            <p><em>Focus: Machine Learning and Data Mining, Computational Statistics, Financial Data Science, AI and Expert Systems, Social Network and Sentiment Analysis.</em></p>
                         </div>
-
                         <div class="cv-item">
-                            <span class="cv-date">2011 - 2013</span>
-                            <h3>Master's Degree in Economics & Management</h3>
-                            <p>Roma Tre University</p>
+                            <span class="cv-date">2011 – 2013; qualification year 2013</span>
+                            <h3>MSc in Business Administration and Management</h3>
+                            <p>Roma Tre University | Final grade: 102/110</p>
+                            <p>Alternate title recorded: “Master’s Degree in Economics &amp; Management”.</p>
+                        </div>
+                        <div class="cv-item">
+                            <span class="cv-date">2011</span>
+                            <h3>BSc in Business Economics</h3>
+                            <p>University of Tuscia</p>
+                            <p>Erasmus exchange: University of Augsburg, Germany</p>
                         </div>
 
                         <h2 class="cv-section-title">Languages</h2>
-                        <ul style="list-style: none; padding: 0; color: #A0AEC0; line-height: 1.8; font-size: 0.9rem;">
-                            <li><strong style="color: white;">Italian:</strong> Native</li>
-                            <li><strong style="color: white;">English:</strong> Fluent (C1)</li>
-                            <li><strong style="color: white;">French:</strong> Working proficiency (B1/B2)</li>
+                        <ul class="cv-languages">
+                            <li><strong class="cv-languages__label">Italian:</strong> Native</li>
+                            <li><strong class="cv-languages__label">English:</strong> C1 (Professional; also described as Fluent)</li>
+                            <li><strong class="cv-languages__label">French:</strong> B1 (working environment, Geneva; also described as working proficiency, B1/B2)</li>
                         </ul>
                     </div>
 
-                    <!-- Right Column (Experience & Skills) -->
                     <div class="col-lg-8 mb-5">
-                        
-                        <h2 class="cv-section-title mt-0">Professional Experience</h2>
-                        
-                        <!-- Intesa Sanpaolo -->
-                        <div class="cv-item">
-                            <span class="cv-date">January 2023 - Present</span>
-                            <h3>Senior Risk Manager</h3>
-                            <h4>Intesa Sanpaolo Wealth Management Suisse | Geneva, CH</h4>
-                            <p><strong>Ownership & Responsibilities:</strong> Owner of 3+ quantitative risk models (IRRBB, LCR, NSFR, parametric VaR, Stressed VaR, IRC). Lead assessor of the Internal Control System across market risk and banking book processes, identifying and closing regulatory control gaps.</p>
-                            <p><strong>Key Achievements:</strong> Migrated the full regulatory reporting cycle from manual Excel/VBA to end-to-end pipelines (Python, R, SQL), cutting processing time from days to hours. Built an in-house Incident Management Tool (R Shiny, Posit Connect) adopted by 300+ employees. Integrated an LLM layer (LangChain) to auto-generate regulatory narrative commentary.</p>
-                        </div>
+                        <h2 class="cv-section-title mt-0">Professional Summary</h2>
+                        <p>Senior Risk Manager with 10+ years of overall professional experience, including 7+ years of international experience and 3+ years in banking, with over 7 years in Data &amp; AI. Specialising in IRRBB, liquidity risk, regulatory stress testing, quantitative modelling, and regulatory data governance. Built automated reporting pipelines in Python, R, and SQL, reducing reporting cycles from several days to a few hours. Current work also includes Agentic AI and RAG approaches for risk monitoring and regulatory documentation.</p>
 
-                        <!-- CittÃ  Metropolitana -->
-                        <div class="cv-item">
-                            <span class="cv-date">May 2021 - December 2022</span>
-                            <h3>Data Scientist</h3>
-                            <h4>CittÃ  Metropolitana di Milano | Milan, IT</h4>
-                            <p>Replaced 10+ manual Excel workflows with Python ETL pipelines (Pandas, SQLAlchemy), shifting reporting frequency from monthly to weekly. Translated institutional stakeholder requirements into 3 BI models and interactive dashboards (Python/Tableau) adopted by the Metropolitan Council.</p>
-                        </div>
-
-                        <!-- UNIMI -->
-                        <div class="cv-item">
-                            <span class="cv-date">October 2019 - April 2021</span>
-                            <h3>Data Manager & Quantitative Analyst</h3>
-                            <h4>University of Milan | Milan, IT</h4>
-                            <p>Audited and refactored data pipelines for EU-funded research projects, correcting systematic errors that introduced statistical bias. Implemented quantitative architectures in Python/Django and R. <strong>COVID-Pro Project:</strong> Developed a province-based epidemiological model (time-dependent SIRD) published in IJERPH (Impact Factor 4.6).</p>
-                        </div>
-
-                        <!-- SDG Group -->
-                        <div class="cv-item">
-                            <span class="cv-date">November 2018 - September 2019</span>
-                            <h3>Data Engineering Consultant</h3>
-                            <h4>SDG Group | Milan, IT</h4>
-                            <p>Developed enterprise-grade ETL pipelines (Informatica PowerCenter) on IBM Netezza architectures for financial sector clients. Built NLP modules (IBM Watson + Python) for automated anomaly ticket classification on ETL flows.</p>
-                        </div>
-
-                        <!-- American Express GBT -->
-                        <div class="cv-item">
-                            <span class="cv-date">September 2018 - November 2018</span>
-                            <h3>Data Scientist & Analyst</h3>
-                            <h4>UVET American Express Global Business Travel | Milan, IT</h4>
-                            <p>Built OCR pipelines (Python Tesseract + regex NLP) for automated structured-data extraction from unstructured travel documents. Conducted Sentiment Analysis on customer experience data (R/RStudio).</p>
-                        </div>
-
-                        <h2 class="cv-section-title">Technical Skills</h2>
-                        <div style="background: rgba(10,31,61,0.5); padding: 1.5rem; border-radius: 8px; border: 1px solid #2D3748;">
-                            <p style="color: #F5F7FA; margin-bottom: 0.5rem;"><strong style="color: #FF7A00;">Programming & Data:</strong> Python (Pandas, NumPy), R (Shiny, tidyverse), Advanced SQL (PostgreSQL, SSMS), NoSQL (MongoDB), Git/GitHub, Informatica PowerCenter, HTML5, CSS3, Sass, Bootstrap.</p>
-                            <p style="color: #F5F7FA; margin-bottom: 0.5rem;"><strong style="color: #FF7A00;">Risk Modelling:</strong> IRRBB, LCR, NSFR, VaR, Stressed VaR, IRC, Monte Carlo, Stress Testing, FINMA, ECB, Basel III/CRR, EBA IRRBB Guidelines.</p>
-                            <p style="color: #F5F7FA; margin-bottom: 0;"><strong style="color: #FF7A00;">AI & Machine Learning:</strong> LangGraph, LangChain, RAG (ChromaDB), Prompt Engineering, Supervised/Unsupervised ML, Gradient Boosting (XGBoost), NLP, Transformers.</p>
-                        </div>
-
-                        <h2 class="cv-section-title">Certifications & Publications</h2>
-                        <ul style="color: #A0AEC0; padding-left: 1.2rem; line-height: 1.6; font-size: 0.9rem;">
-                            <li><strong style="color: white;">Business Analytics in the Age of Generative AI</strong> - London Business School</li>
-                            <li><strong style="color: white;">Shiny in Production</strong> - Jumping Rivers Ltd (2023)</li>
-                            <li><strong style="color: white;">Publication:</strong> Modeling Provincial COVID-19 Epidemic Data Using an Adjusted Time-Dependent SIRD Model (IJERPH, 2021)</li>
+                        <h2 class="cv-section-title">Core Competencies</h2>
+                        <ul class="cv-certifications">
+                            <li>IRRBB and liquidity risk (LCR, NSFR)</li><li>Agentic AI and RAG for predictive risk monitoring</li><li>Stress testing and scenario analysis (FINMA, ECB)</li><li>LLM-supported regulatory documentation</li><li>Regulatory reporting automation (Python, R, SQL)</li><li>Quantitative analytics and statistical modelling</li><li>Data governance and regulatory data quality</li><li>Regulatory frameworks: FINMA, ECB, Basel III</li>
                         </ul>
 
+                        <h2 class="cv-section-title">Professional Experience</h2>
+                        <div class="cv-item">
+                            <span class="cv-date">Jan 2023 – Present</span><h3>Senior Risk Manager</h3><h4>Intesa Sanpaolo Wealth Management Suisse | Geneva, Switzerland</h4>
+                            <p><strong>Risk models:</strong> Owner of 3+ quantitative risk models covering IRRBB, LCR, NSFR, parametric VaR, Stressed VaR, IRC, Expected Shortfall, and stochastic scenario analysis; responsible for theoretical design, data modelling, technical implementation, and quarterly backtesting.</p>
+                            <p><strong>Internal control and compliance:</strong> Lead assessor of the Internal Control System across market risk and banking book processes; identified and closed regulatory control gaps under FINMA Circular 2017/1, Basel III, and EBA IRRBB Guidelines, maintaining alignment with FINMA and ECB developments.</p>
+                            <p><strong>Data governance and engineering:</strong> Redesigned PostgreSQL data lineage for FINMA 08/2024 reporting, enabling automatic reconciliation of Finnova front-office positions with regulatory aggregates at an error tolerance below 0.01%. Owned integration from Finnova into Prometeia ERMAS and second-level controls over regulatory data flows.</p>
+                            <p><strong>Reporting automation:</strong> Migrated the regulatory reporting cycle for stress testing, IRRBB, and LCR/NSFR from manual Excel/VBA to Python, R, and SQL pipelines, reducing processing time from several days to a few hours and freeing analytical capacity for forward-looking scenario work.</p>
+                            <p><strong>Tools and documentation:</strong> Built interactive simulation and analytical tools with Python and R Shiny via Posit Connect, internal workflow and monitoring tools, and structured regulatory documentation pipelines. The previous HTML CV additionally records an Incident Management Tool adopted by 300+ employees and LangChain-assisted generation of regulatory narrative commentary.</p>
+                        </div>
+                        <div class="cv-item">
+                            <span class="cv-date">May 2021 – Dec 2022</span><h3>Data Scientist</h3><h4>Città Metropolitana di Milano | Milan, Italy</h4>
+                            <p>Replaced 10+ manual Excel workflows with Python ETL pipelines using Pandas and SQLAlchemy, shifting reporting from monthly to weekly. Developed three BI models and interactive Python/Tableau dashboards adopted by the Metropolitan Council for budget and planning decisions. Designed a data-quality framework for variable Open Data sources, supporting reliable statistical aggregates in official reports. The same automation methodology was subsequently applied to regulatory reporting at REYL.</p>
+                        </div>
+                        <div class="cv-item">
+                            <span class="cv-date">Oct 2019 – Apr 2021</span><h3>Data Manager &amp; Quantitative Analyst</h3><h4>University of Milan | Milan, Italy</h4>
+                            <p>Managed data quality for EU-funded research projects and corrected pipeline issues that introduced statistical bias. Upgraded research facilities and worked with the University of Milan research-computing team on the INDACO HPC environment. Developed quantitative data architectures for research datasets using Python/Django and R. For the COVID-Pro project, led data management for a province-based, time-dependent SIRD model, real-time dashboards, and policy analysis; the work resulted in an IJERPH publication (2021, Impact Factor 4.6).</p>
+                        </div>
+                        <div class="cv-item">
+                            <span class="cv-date">Nov 2018 – Sep 2019</span><h3>Data Engineering Consultant</h3><h4>SDG Group | Milan, Italy</h4>
+                            <p>Developed Informatica PowerCenter ETL pipelines on IBM Netezza for financial-sector clients. Built IBM Watson NLU and Python modules to classify anomaly tickets on ETL flows, and supported production workflow monitoring, escalation, and SLA compliance through ServiceNow.</p>
+                        </div>
+                        <div class="cv-item">
+                            <span class="cv-date">Sep 2018 – Nov 2018</span><h3>Data Scientist &amp; Analyst</h3><h4>UVET American Express Global Business Travel | Milan, Italy</h4>
+                            <p>Built Python Tesseract OCR and regex-based NLP pipelines to extract structured data from travel documents. Conducted sentiment analysis in R/RStudio Server to identify customer-satisfaction drivers and provide insights to the commercial team. This experience also informs later work on document extraction and RAG.</p>
+                        </div>
+
+                        <h2 class="cv-section-title">Side Projects &amp; Personal R&amp;D</h2>
+                        <div class="cv-item"><span class="cv-date">Ongoing research and development</span><h3>Quantitative Financial Data Pipeline &amp; Agentic AI Architecture</h3><p>Financial data integration using OpenBB, FRED, SEC filings, and Eurostat; Parquet caching, geometric cleaning, zero-leakage design, and more than 80 metrics. Research into local edge LLMs (Ollama), APIs, and FinBERT, with a separation between deterministic quantitative engines and agentic modules.</p></div>
+
+                        <h2 class="cv-section-title">Technical Skills</h2>
+                        <div class="cv-skills">
+                            <p class="cv-skills__item"><strong class="cv-skills__label">Programming:</strong> Python (Pandas, NumPy, SQLAlchemy), R (Shiny, tidyverse), Git/GitHub; HTML5, CSS3, Sass, Bootstrap.</p>
+                            <p class="cv-skills__item"><strong class="cv-skills__label">Data &amp; Databases:</strong> Advanced SQL (PostgreSQL, SSMS), NoSQL (MongoDB), Neo4j, ETL/ELT, Informatica PowerCenter.</p>
+                            <p class="cv-skills__item"><strong class="cv-skills__label">Risk Modelling:</strong> IRRBB, LCR, NSFR, VaR, Stressed VaR, IRC, Expected Shortfall, Monte Carlo, stress testing, backtesting.</p>
+                            <p class="cv-skills__item"><strong class="cv-skills__label">Machine Learning:</strong> Supervised and unsupervised learning, Gradient Boosting (XGBoost), NLP, Transformers, RNN/LSTM, CNN.</p>
+                            <p class="cv-skills__item"><strong class="cv-skills__label">Agentic AI:</strong> LangGraph, LangChain, RAG (ChromaDB, FAISS), prompt engineering, Chain-of-Thought (CoT).</p>
+                            <p class="cv-skills__item cv-skills__item--last"><strong class="cv-skills__label">RegTech &amp; Systems:</strong> Finnova (core banking), Prometeia ERMAS (ALM/Risk), Regnology (FiRE), FINMA, ECB, Basel III/CRR, EBA IRRBB Guidelines.</p>
+                        </div>
+
+                        <h2 class="cv-section-title">Certifications</h2>
+                        <ul class="cv-certifications"><li><strong class="cv-certifications__label">Business Analytics in the Age of Generative AI</strong> — London Business School</li><li><strong class="cv-certifications__label">Shiny in Production</strong> — Jumping Rivers Ltd (2023)</li></ul>
+                        <h2 class="cv-section-title">Academic Publications</h2>
+                        <ul class="cv-certifications"><li>“Modeling Provincial COVID-19 Epidemic Data Using an Adjusted Time-Dependent SIRD Model” — International Journal of Environmental Research and Public Health (IJERPH), June 2021 (Impact Factor 4.6).</li><li>“Analyzing the Waiting Time of Academic Publications: A Survival Model” — Pearson, 50th Scientific Meeting of the Italian Statistical Society, July 2020.</li></ul>
                     </div>
                 </div>
 
@@ -252,7 +218,7 @@
             <div class="site-footer__grid">
                 <div class="site-footer__brand">
                     <h3>Giuseppe Gerardi<span>.</span></h3>
-                    <p>Senior Risk Manager & Data Engineer. Data architectures for transparent and secure decision-making.</p>
+                    <p>Senior Risk Manager working across quantitative risk, data governance, and data engineering.</p>
                 </div>
                 <div class="site-footer__links">
                     <h4>Navigation</h4>
@@ -260,7 +226,8 @@
                         <li><a href="index.html">Home</a></li>
                         <li><a href="about.html">About</a></li>
                         <li><a href="projects.html">Case Studies</a></li>
-                        <li><a href="cv.html">Resume</a></li>
+                        <li><a href="cv.html">CV</a></li>
+                        <li><a href="contact.html">Contact</a></li>
                     </ul>
                 </div>
                 <div class="site-footer__links">
@@ -272,11 +239,10 @@
                 </div>
             </div>
             <div class="site-footer__bottom">
-                <p>&copy; 2024 Giuseppe Gerardi. Built with HTML, CSS, and Sass.</p>
+                <p>&copy; 2026 Giuseppe Gerardi. Built with HTML, CSS, and Sass.</p>
             </div>
         </div>
     </footer>
 
-    <!-- Bootstrap JS -->
 </body>
 </html>
