@@ -3,10 +3,10 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Contact | Giuseppe Gerardi - Data Engineer</title>
-    <meta name="description" content="Contact me for data engineering, risk analytics, and governance projects.">
-    <meta property="og:title" content="Contact | Giuseppe Gerardi">
-    <meta property="og:description" content="Let's talk about your data.">
+    <title>Contact Giuseppe Gerardi</title>
+    <meta name="description" content="Contact Giuseppe Gerardi about quantitative risk, regulatory data, or data engineering.">
+    <meta property="og:title" content="Contact Giuseppe Gerardi">
+    <meta property="og:description" content="Get in touch about quantitative risk, regulatory data, or data engineering.">
     <meta property="og:image" content="https://GG-script-code.github.io/assets/img/og-image.jpg">
     <meta property="og:url" content="https://GG-script-code.github.io/contact.html">
     <meta property="og:type" content="website">
@@ -36,28 +36,43 @@
         <div class="navbar navbar-dark py-3">
             <div class="container">
                 <a class="navbar-brand" href="index.html">Giuseppe<span>.</span></a>
-                <nav class="desktop-navigation" aria-label="Main navigation">
-                    <ul class="navbar-nav">
-                        <li class="nav-item"><a class="nav-link" href="index.html">Home</a></li>
-                        <li class="nav-item"><a class="nav-link" href="about.html">About</a></li>
-                        <li class="nav-item"><a class="nav-link" href="projects.html">Case Studies</a></li>
-                        <li class="nav-item"><a class="nav-link" href="cv.html">Resume</a></li>
-                        <li class="nav-item"><a class="nav-link btn-nav-cta active" href="contact.html" aria-current="page">Contact</a></li>
+<!--
+  Navigation architecture:
+  Separate desktop and mobile navigation lists are intentionally maintained
+  to support different responsive behaviours without JavaScript.
+
+  The desktop navigation must remain permanently visible, while the mobile
+  navigation uses the native HTML <details>/<summary> disclosure mechanism.
+
+  A single list nested inside <details> cannot satisfy both requirements:
+  browsers hide its content whenever <details> is closed, regardless of
+  CSS layout rules.
+
+  This controlled duplication is therefore intentional. Both navigation
+  lists must maintain identical links, order, destinations and current-page
+  indicators. CSS ensures that only the appropriate navigation is displayed
+  at each breakpoint.
+-->
+                <nav class="site-navigation site-navigation--desktop" aria-label="Main navigation, desktop">
+                    <ul class="navbar-nav" id="desktop-navigation-links">
+                            <li class="nav-item"><a class="nav-link" href="index.html">Home</a></li>
+                            <li class="nav-item"><a class="nav-link" href="about.html">About</a></li>
+                            <li class="nav-item"><a class="nav-link" href="projects.html">Case Studies</a></li>
+                            <li class="nav-item"><a class="nav-link" href="cv.html">Resume</a></li>
+                            <li class="nav-item"><a class="nav-link btn-nav-cta active" href="contact.html" aria-current="page">Contact</a></li>
                     </ul>
                 </nav>
-                <nav class="mobile-navigation" aria-label="Mobile navigation">
-                <details class="nav-menu">
-                    <summary class="nav-menu__toggle"><span class="nav-menu__icon" aria-hidden="true"></span><span class="nav-menu__label">Menu</span></summary>
-                    <div class="navbar-collapse">
-                    <ul class="navbar-nav">
-                        <li class="nav-item"><a class="nav-link" href="index.html">Home</a></li>
-                        <li class="nav-item"><a class="nav-link" href="about.html">About</a></li>
-                        <li class="nav-item"><a class="nav-link" href="projects.html">Case Studies</a></li>
-                        <li class="nav-item"><a class="nav-link" href="cv.html">Resume</a></li>
-                        <li class="nav-item"><a class="nav-link btn-nav-cta active" href="contact.html" aria-current="page">Contact</a></li>
+                <nav class="site-navigation site-navigation--mobile" aria-label="Main navigation, mobile">
+                    <details class="nav-menu">
+                        <summary class="nav-menu__toggle" aria-controls="mobile-navigation-links"><span class="nav-menu__icon" aria-hidden="true"></span><span class="nav-menu__label">Menu</span></summary>
+                    <ul class="navbar-nav" id="mobile-navigation-links">
+                            <li class="nav-item"><a class="nav-link" href="index.html">Home</a></li>
+                            <li class="nav-item"><a class="nav-link" href="about.html">About</a></li>
+                            <li class="nav-item"><a class="nav-link" href="projects.html">Case Studies</a></li>
+                            <li class="nav-item"><a class="nav-link" href="cv.html">Resume</a></li>
+                            <li class="nav-item"><a class="nav-link btn-nav-cta active" href="contact.html" aria-current="page">Contact</a></li>
                     </ul>
-                    </div>
-                </details>
+                    </details>
                 </nav>
             </div>
         </div>
@@ -67,35 +82,35 @@
         <!-- PAGE HEADER -->
         <section class="page-header">
             <div class="container">
-                <h1>Contact Me</h1>
-                <p>Use this demonstration form to explore the page layout. It does not send messages.</p>
+                <h1>Contact</h1>
+                <p>Send a message about quantitative risk, regulatory data, or data engineering.</p>
             </div>
         </section>
 
         <!-- CONTACT FORM -->
         <section class="section">
             <div class="container">
-                <p class="contact-form__notice alert alert-info" id="formNotice">Visual demonstration only. This page does not send or store information entered here. To get in touch, use LinkedIn below.</p>
-                <form class="contact-form" id="contactForm" aria-describedby="formNotice">
+                <form class="contact-form" id="contactForm" action="https://formspree.io/f/mgayznbj" method="POST">
                     <div class="form-group">
                         <label for="name">Full Name</label>
-                        <input type="text" id="name" name="name" placeholder="John Doe">
+                        <input type="text" id="name" name="name" placeholder="John Doe" required>
                     </div>
                     <div class="form-group">
                         <label for="email">Email</label>
-                        <input type="email" id="email" name="email" placeholder="john@example.com">
+                        <input type="email" id="email" name="email" placeholder="john@example.com" required>
                     </div>
                     <div class="form-group">
                         <label for="subject">Subject</label>
-                        <input type="text" id="subject" name="subject" placeholder="Consulting Request">
+                        <input type="text" id="subject" name="subject" placeholder="How can I help?" required>
                     </div>
                     <div class="form-group">
                         <label for="message">Message</label>
-                        <textarea id="message" name="message" rows="5" placeholder="Briefly describe your project..."></textarea>
+                        <textarea id="message" name="message" rows="5" placeholder="Briefly describe your project..." required></textarea>
                     </div>
+                    <button class="btn-submit" type="submit">Send message</button>
                 </form>
                 <aside class="contact-alternative" aria-labelledby="contactAlternativeTitle">
-                    <h2 id="contactAlternativeTitle">Prefer to get in touch?</h2>
+                    <h2 id="contactAlternativeTitle">Prefer LinkedIn?</h2>
                     <p>Connect with me on LinkedIn.</p>
                     <a class="contact-alternative__link" href="https://linkedin.com/in/giuseppegerardi" target="_blank" rel="noopener">Contact me on LinkedIn <span aria-hidden="true">&#8599;</span></a>
                 </aside>
@@ -109,7 +124,7 @@
             <div class="site-footer__grid">
                 <div class="site-footer__brand">
                     <h3>Giuseppe Gerardi<span>.</span></h3>
-                    <p>Senior Risk Manager & Data Engineer. Data architectures for transparent and secure decision-making.</p>
+                    <p>Senior Risk Manager working across quantitative risk, data governance, and data engineering.</p>
                 </div>
                 <div class="site-footer__links">
                     <h4>Navigation</h4>
@@ -117,7 +132,8 @@
                         <li><a href="index.html">Home</a></li>
                         <li><a href="about.html">About</a></li>
                         <li><a href="projects.html">Case Studies</a></li>
-                        <li><a href="cv.html">Resume</a></li>
+                        <li><a href="cv.html">CV</a></li>
+                        <li><a href="contact.html">Contact</a></li>
                     </ul>
                 </div>
                 <div class="site-footer__links">
@@ -129,7 +145,7 @@
                 </div>
             </div>
             <div class="site-footer__bottom">
-                <p>&copy; 2024 Giuseppe Gerardi. Built with HTML, CSS, and Sass.</p>
+                <p>&copy; 2026 Giuseppe Gerardi. Built with HTML, CSS, and Sass.</p>
             </div>
         </div>
     </footer>
