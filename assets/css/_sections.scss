@@ -112,7 +112,7 @@
     }
 
     // In colonna flex-basis agisce sull'altezza: va riportata al contenuto
-    &__content { flex-basis: auto; text-align: center; }
+    &__content { flex-basis: auto; max-width: 100%; text-align: center; }
     &__subtitle { margin-right: auto; margin-left: auto; }
   }
 }
@@ -127,13 +127,13 @@
 
   &__grid {
     display: flex;
-    justify-content: space-around;
-    align-items: center;
+    align-items: flex-start;
     flex-wrap: wrap;
     gap: vars.$space-3;
   }
 
   &__item {
+    flex: 1 1 180px;
     text-align: center;
     .number {
       display: block;
@@ -157,8 +157,13 @@
 // SERVIZI / COMPETENZE
 // -----------------------------------------------------------------------------
 .services-grid {
-  @include mx.grid-auto(280px, vars.$space-4);
-  
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: vars.$space-4;
+
+  @include mx.respond-to('md') { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  @include mx.respond-to('xl') { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+
   .service-card {
     @include mx.card-dark(vars.$violet);
     text-align: center;
@@ -166,10 +171,9 @@
 
     &.service-card--approach {
       text-align: left;
-      padding: 2rem;
 
-      .service-card__approach-title { color: vars.$orange; font-size: 1.2rem; margin-bottom: vars.$space-1; }
-      .service-card__approach-text { color: vars.$gray-400; font-size: 0.9rem; }
+      .service-card__approach-title { color: vars.$orange; font-size: vars.$fs-xl; margin-bottom: vars.$space-1; }
+      .service-card__approach-text { color: vars.$gray-400; font-size: vars.$fs-sm; }
     }
 
     &__icon { font-size: vars.$fs-4xl; margin-bottom: vars.$space-2; color: vars.$violet; }
@@ -181,7 +185,7 @@
 .projects__all-link {
   border-color: vars.$violet-text;
   color: vars.$violet-text;
-  padding: 12px 30px;
+  padding: vars.$space-2 vars.$space-4;
   border-radius: vars.$radius-full;
   font-weight: vars.$fw-semibold;
 }
@@ -195,7 +199,7 @@
   gap: vars.$space-4;
 
   @include mx.respond-until('md') {
-    grid-template-columns: 1fr;
+    grid-template-columns: minmax(0, 1fr);
   }
 
   .project-card {
@@ -205,7 +209,7 @@
     min-width: 0;
 
     &__header { display: flex; justify-content: space-between; align-items: flex-start; flex-wrap: wrap; gap: vars.$space-1; margin-bottom: vars.$space-2; }
-    &__title { min-width: 0; font-family: vars.$font-display; font-size: vars.$fs-xl; color: vars.$white; line-height: 1.2; }
+    &__title { min-width: 0; font-family: vars.$font-display; font-size: vars.$fs-xl; color: vars.$white; line-height: vars.$lh-tight; }
     &__tech {
       font-size: vars.$fs-xs;
       color: vars.$orange;
@@ -225,7 +229,7 @@
       font-weight: vars.$fw-semibold;
       text-decoration: none;
       display: inline-flex;
-      min-height: 44px;
+      min-height: vars.$target-min;
       align-items: center;
       gap: vars.$space-1;
       transition: gap vars.$transition-fast;
@@ -280,12 +284,12 @@
   // Il contenitore che affianca Sfida e Architettura
   &__body {
     display: grid;
-    grid-template-columns: 1fr;
+    grid-template-columns: minmax(0, 1fr);
     gap: vars.$space-4;
     margin-bottom: vars.$space-4;
 
     @include mx.respond-to('md') {
-      grid-template-columns: 1fr 1fr;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
     }
 
     // I sotto-riquadri (Sfida e Architettura)
@@ -356,14 +360,15 @@
   .learning-section__description {
     color: vars.$gray-400;
     max-width: 700px;
-    margin: 0 auto 2rem;
+    margin: 0 auto vars.$space-4;
     font-size: vars.$fs-lg;
   }
 
   .learning-section__partners {
     display: flex;
+    flex-wrap: wrap;
     justify-content: center;
-    gap: 3rem;
+    gap: vars.$space-2 vars.$space-5;
     opacity: 0.6;
     font-family: vars.$font-display;
     font-weight: vars.$fw-bold;
@@ -381,7 +386,7 @@
   background: linear-gradient(135deg, rgba(vars.$violet, 0.1) 0%, rgba(vars.$orange, 0.1) 100%);
   border: 1px solid vars.$violet;
   border-radius: vars.$radius-lg;
-  padding: vars.$space-6 vars.$space-4;
+  padding: vars.$space-6 min(vars.$space-4, 8%);
   text-align: center;
   margin: vars.$space-6 0;
 
@@ -389,7 +394,7 @@
   p { color: vars.$gray-400; margin-bottom: vars.$space-4; font-size: vars.$fs-lg; }
   .btn-cta {
     @include mx.button-variant(vars.$orange, vars.$navy, vars.$violet, vars.$white);
-    padding: vars.$space-2 vars.$space-5;
+    padding: vars.$space-2 min(vars.$space-4, 10%);
     border-radius: vars.$radius-full;
     font-weight: vars.$fw-bold;
     font-size: vars.$fs-lg;
@@ -417,9 +422,9 @@
   text-align: left;
 
   &--journey { margin-bottom: vars.$space-3; }
-  &--experience { font-size: 1.75rem; margin: vars.$space-5 0 vars.$space-4; }
-  &--approach { font-size: 1.75rem; margin: vars.$space-6 0 vars.$space-4; }
-  &--subsection { font-size: 1.5rem; margin-bottom: 1rem; }
+  &--experience { margin: vars.$space-5 0 vars.$space-4; }
+  &--approach { margin: vars.$space-6 0 vars.$space-4; }
+  &--subsection { font-size: vars.$fs-2xl; margin-bottom: vars.$space-2; }
 }
 
 .about-story__lead {
@@ -441,11 +446,16 @@
   margin-bottom: 4px;
 }
 
-.about-story__values { margin-bottom: vars.$space-5; }
+.about-story__values {
+  grid-template-columns: minmax(0, 1fr);
+  margin-bottom: vars.$space-5;
+
+  @include mx.respond-to('lg') { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+}
 
 .about-story__closing {
   display: grid;
-  grid-template-columns: 1fr;
+  grid-template-columns: minmax(0, 1fr);
   gap: vars.$space-4;
   margin-top: vars.$space-5;
 }
@@ -453,9 +463,9 @@
 .about-story__insights-list { list-style: none; padding: 0; }
 
 .about-story__insight {
-  margin-bottom: 1rem;
+  margin-bottom: vars.$space-2;
   border-left: 2px solid vars.$violet;
-  padding-left: 1rem;
+  padding-left: vars.$space-2;
 }
 
 .about-story__insight-link {
@@ -463,12 +473,12 @@
   text-decoration: none;
   font-weight: vars.$fw-semibold;
   display: block;
-  min-height: 44px;
+  min-height: vars.$target-min;
 }
 
 .about-story__insight-meta {
   color: vars.$gray-400;
-  font-size: 0.85rem;
+  font-size: vars.$fs-sm;
 }
 
 .about-story__outside-code { color: vars.$gray-400; line-height: vars.$lh-normal; }
@@ -515,7 +525,7 @@
 .cv-download {
   @include mx.button-variant(vars.$orange, vars.$navy, vars.$violet, vars.$white);
   display: inline-block;
-  padding: 12px 30px;
+  padding: vars.$space-2 vars.$space-4;
   border-radius: vars.$radius-full;
   font-weight: vars.$fw-semibold;
   text-decoration: none;
@@ -528,7 +538,7 @@
 .cv-section-title {
   color: vars.$orange;
   font-family: vars.$font-display;
-  font-size: 1.4rem;
+  font-size: vars.$fs-2xl;
   font-weight: vars.$fw-regular;
   line-height: inherit;
   border-bottom: 2px solid rgba(vars.$violet, 0.3);
@@ -543,24 +553,24 @@
   padding-left: vars.$space-1;
   border-left: 2px solid vars.$violet;
 
-  h3 { color: vars.$white; font-size: 1.1rem; font-weight: vars.$fw-semibold; margin-bottom: 0.2rem; }
-  h4 { color: vars.$orange; font-size: 0.95rem; margin-bottom: vars.$space-1; }
-  p { color: vars.$gray-400; font-size: 0.9rem; line-height: 1.5; margin-bottom: vars.$space-1; }
+  h3 { color: vars.$white; font-size: vars.$fs-lg; font-weight: vars.$fw-semibold; margin-bottom: 0.2rem; }
+  h4 { color: vars.$orange; font-size: vars.$fs-base; margin-bottom: vars.$space-1; }
+  p { color: vars.$gray-400; font-size: vars.$fs-sm; line-height: 1.5; margin-bottom: vars.$space-1; }
 }
 
 .cv-date {
-  font-size: 0.85rem;
+  font-size: vars.$fs-sm;
   color: vars.$gray-100;
   font-weight: vars.$fw-semibold;
   margin-bottom: vars.$space-1;
   display: block;
 }
 
-.cv-contact__meta { color: vars.$gray-400; font-size: 0.9rem; margin-bottom: vars.$space-1; }
+.cv-contact__meta { color: vars.$gray-400; font-size: vars.$fs-sm; margin-bottom: vars.$space-1; }
 .cv-contact__link {
   display: inline-flex;
   align-items: center;
-  min-height: 44px;
+  min-height: vars.$target-min;
   overflow-wrap: anywhere;
 }
 
@@ -568,8 +578,8 @@
   list-style: none;
   padding: 0;
   color: vars.$gray-400;
-  line-height: 1.8;
-  font-size: 0.9rem;
+  line-height: vars.$lh-loose;
+  font-size: vars.$fs-sm;
 
   .cv-languages__label { color: vars.$white; }
 }
@@ -588,8 +598,8 @@
 .cv-certifications {
   color: vars.$gray-400;
   padding-left: 1.2rem;
-  line-height: 1.6;
-  font-size: 0.9rem;
+  line-height: vars.$lh-normal;
+  font-size: vars.$fs-sm;
 
   .cv-certifications__label { color: vars.$white; }
 }
@@ -602,12 +612,15 @@
   border-radius: vars.$radius-lg;
   border: 1px solid vars.$border-contrast;
 
+  &__note { margin-bottom: vars.$space-3; color: vars.$gray-400; font-size: vars.$fs-sm; }
+  &__required { color: vars.$orange; }
+
   .form-group { margin-bottom: vars.$space-3; }
   label { display: block; margin-bottom: vars.$space-1; color: vars.$white; font-weight: vars.$fw-medium; }
   input, textarea {
     width: 100%; padding: vars.$space-2; background-color: vars.$navy; border: 1px solid vars.$border-contrast; border-radius: vars.$radius-md; color: vars.$white; font-family: vars.$font-body;
     &::placeholder { color: vars.$gray-400; opacity: 1; }
-    &:focus { outline: none; border-color: vars.$orange; box-shadow: 0 0 0 3px rgba(vars.$orange, 0.2); }
+    &:focus { border-color: vars.$orange; } // il contorno arriva da :focus-visible in _base.scss
   }
   .btn-submit {
     @include mx.button-variant(vars.$orange, vars.$navy, vars.$violet, vars.$white);
@@ -641,10 +654,6 @@
 }
 
 @include mx.respond-until('sm') {
-  .services-grid {
-    grid-template-columns: repeat(auto-fit, minmax(min(100%, 280px), 1fr));
-  }
-
   .case-study {
     padding: vars.$space-3;
 

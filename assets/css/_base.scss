@@ -39,6 +39,7 @@ body {
   font-size: vars.$fs-base;
   line-height: vars.$lh-normal;
   min-height: 100vh;
+  overflow-wrap: break-word;
 }
 
 // Tipografia

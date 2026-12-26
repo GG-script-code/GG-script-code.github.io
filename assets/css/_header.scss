@@ -44,15 +44,16 @@
 
   &__inner {
     display: flex;
+    flex-wrap: wrap; // va a capo solo se il testo è molto ingrandito
     align-items: center;
     justify-content: space-between;
-    gap: vars.$space-2;
+    gap: 0 vars.$space-2;
   }
 
   &__brand {
     display: inline-flex;
     align-items: center;
-    min-height: 44px;
+    min-height: vars.$target-min;
     font-family: vars.$font-display;
     font-weight: vars.$fw-bold;
     font-size: vars.$fs-xl;
@@ -83,7 +84,7 @@
 
   &__link {
     display: block;
-    min-height: 44px;
+    min-height: vars.$target-min;
     padding: vars.$space-1 vars.$space-2;
     color: vars.$gray-100;
     font-weight: vars.$fw-medium;
@@ -113,7 +114,7 @@
     display: flex;
     align-items: center;
     gap: vars.$space-1;
-    min-height: 44px;
+    min-height: vars.$target-min;
     padding: vars.$space-1 vars.$space-2;
     border: 1px solid vars.$border-contrast;
     border-radius: vars.$radius-md;

@@ -12,7 +12,7 @@
   margin-top: vars.$space-6;
 
   &__grid {
-    @include mx.grid-auto(250px, vars.$space-4);
+    @include mx.grid-auto(200px, vars.$space-4);
     margin-bottom: vars.$space-4;
   }
 
@@ -44,10 +44,10 @@
       li {
         margin-bottom: vars.$space-1;
         a {
-            display: inline-flex;
-            align-items: center;
-            min-width: 44px;
-            min-height: 44px;
+          display: inline-flex;
+          align-items: center;
+          min-width: vars.$target-min;
+          min-height: vars.$target-min;
           color: vars.$gray-400;
           text-decoration: none;
           transition: color vars.$transition-fast;

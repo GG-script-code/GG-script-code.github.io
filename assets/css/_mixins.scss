@@ -12,7 +12,7 @@
 // RESPONSIVE — Media query mobile-first
 // -----------------------------------------------------------------------------
 /// Applica uno stile a partire da un breakpoint (mobile-first).
-/// @param {String} $bp - Nome breakpoint ('xs', 'sm', 'md', 'lg', 'xl', 'xxl')
+/// @param {String} $bp - Nome breakpoint ('xs', 'sm', 'md', 'lg', 'xl')
 /// @example
 ///   @include respond-to('md') { font-size: 1.25rem; }
 @mixin respond-to($bp) {
@@ -48,12 +48,12 @@
 // -----------------------------------------------------------------------------
 // GRID HELPERS
 // -----------------------------------------------------------------------------
-/// Griglia responsive auto-fit con larghezza minima delle colonne.
+/// Griglia responsive auto-fit: min() evita colonne più larghe del contenitore.
 /// @param {Length} $min - Larghezza minima per colonna (default: 280px)
 /// @param {Length} $gap - Gap tra le colonne (default: 1.5rem)
 @mixin grid-auto($min: 280px, $gap: vars.$space-3) {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax($min, 1fr));
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, $min), 1fr));
   gap: $gap;
 }
 
