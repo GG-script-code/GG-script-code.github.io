@@ -440,7 +440,7 @@
   line-height: vars.$lh-loose;
 }
 
-.timeline__role {
+.timeline .timeline__role {
   color: vars.$orange;
   font-weight: vars.$fw-semibold;
   margin-bottom: 4px;
@@ -539,7 +539,7 @@
   color: vars.$orange;
   font-family: vars.$font-display;
   font-size: vars.$fs-2xl;
-  font-weight: vars.$fw-regular;
+  font-weight: vars.$fw-semibold;
   line-height: inherit;
   border-bottom: 2px solid rgba(vars.$violet, 0.3);
   padding-bottom: vars.$space-1;

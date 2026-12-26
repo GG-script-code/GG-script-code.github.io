@@ -863,7 +863,7 @@ img {
   line-height: 1.8;
 }
 
-.timeline__role {
+.timeline .timeline__role {
   color: #FF7A00;
   font-weight: 600;
   margin-bottom: 4px;
@@ -1036,7 +1036,7 @@ img {
   color: #FF7A00;
   font-family: "Poppins", system-ui, -apple-system, sans-serif;
   font-size: 1.5rem;
-  font-weight: 400;
+  font-weight: 600;
   line-height: inherit;
   border-bottom: 2px solid rgba(108, 74, 182, 0.3);
   padding-bottom: 0.5rem;
