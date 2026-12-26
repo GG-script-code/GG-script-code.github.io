@@ -12,7 +12,7 @@
 // RESPONSIVE — Media query mobile-first
 // -----------------------------------------------------------------------------
 /// Applica uno stile a partire da un breakpoint (mobile-first).
-/// @param {String} $bp - Nome breakpoint ('sm', 'md', 'lg', 'xl', 'xxl')
+/// @param {String} $bp - Nome breakpoint ('xs', 'sm', 'md', 'lg', 'xl', 'xxl')
 /// @example
 ///   @include respond-to('md') { font-size: 1.25rem; }
 @mixin respond-to($bp) {
@@ -45,17 +45,6 @@
   align-items: center;
 }
 
-/// Flexbox con direzione e allineamento configurabili.
-/// @param {String} $dir  - row | column
-/// @param {String} $just - justify-content
-/// @param {String} $align - align-items
-@mixin flex($dir: row, $just: flex-start, $align: stretch) {
-  display: flex;
-  flex-direction: $dir;
-  justify-content: $just;
-  align-items: $align;
-}
-
 // -----------------------------------------------------------------------------
 // GRID HELPERS
 // -----------------------------------------------------------------------------
@@ -69,25 +58,13 @@
 }
 
 // -----------------------------------------------------------------------------
-// TYPOGRAPHY
+// MOTION
 // -----------------------------------------------------------------------------
-/// Tronca il testo con ellissi su N righe.
-/// @param {Number} $lines - Numero massimo di righe
-@mixin line-clamp($lines: 2) {
-  display: -webkit-box;
-  -webkit-line-clamp: $lines;
-  -webkit-box-orient: vertical;
-  overflow: hidden;
-}
-
-/// Applica uno stile tipografico coerente.
-/// @param {Length} $size - Dimensione font
-/// @param {Number} $weight - Peso (400/500/600/700)
-/// @param {Number} $lh - Line-height
-@mixin text-style($size: vars.$fs-base, $weight: vars.$fw-regular, $lh: vars.$lh-normal) {
-  font-size: $size;
-  font-weight: $weight;
-  line-height: $lh;
+/// Applica movimento solo a chi non ha chiesto di ridurlo.
+@mixin motion-safe {
+  @media (prefers-reduced-motion: no-preference) {
+    @content;
+  }
 }
 
 // -----------------------------------------------------------------------------
@@ -97,7 +74,8 @@
 /// @param {Color} $bg     - Sfondo base
 /// @param {Color} $color  - Testo
 /// @param {Color} $hover  - Sfondo su hover
-@mixin button-variant($bg, $color, $hover) {
+/// @param {Color} $hover-color - Testo su hover (default: $color)
+@mixin button-variant($bg, $color, $hover, $hover-color: $color) {
   background-color: $bg;
   color: $color;
   border: 2px solid transparent;
@@ -107,8 +85,10 @@
   &:hover,
   &:focus-visible {
     background-color: $hover;
-    transform: translateY(-2px);
+    color: $hover-color;
     box-shadow: vars.$shadow-md;
+
+    @include motion-safe { transform: translateY(-2px); }
   }
 
   &:active {
@@ -131,24 +111,9 @@
   &:hover {
     border-color: $border-color;
     box-shadow: 0 0 24px rgba($border-color, 0.25);
-    transform: translateY(-4px);
-  }
-}
 
-// -----------------------------------------------------------------------------
-// VISIBILITY
-// -----------------------------------------------------------------------------
-/// Nasconde visivamente ma mantiene accessibile agli screen reader.
-@mixin visually-hidden {
-  position: absolute !important;
-  width: 1px !important;
-  height: 1px !important;
-  padding: 0 !important;
-  margin: -1px !important;
-  overflow: hidden !important;
-  clip: rect(0, 0, 0, 0) !important;
-  white-space: nowrap !important;
-  border: 0 !important;
+    @include motion-safe { transform: translateY(-4px); }
+  }
 }
 
 // -----------------------------------------------------------------------------

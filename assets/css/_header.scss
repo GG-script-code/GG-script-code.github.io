@@ -1,5 +1,8 @@
 // =============================================================================
-// HEADER — Navbar sticky + menu mobile
+// HEADER — Skip link, barra sticky, navigazione desktop e menu mobile
+// =============================================================================
+// L'altezza della barra è definita una sola volta in --header-height (_base.scss)
+// ed è condivisa con hero, scroll-padding delle ancore e pannello mobile.
 // =============================================================================
 
 @use 'variables' as vars;
@@ -11,173 +14,160 @@
   left: vars.$space-2;
   z-index: vars.$z-tooltip;
   padding: vars.$space-2 vars.$space-3;
-  transform: translateY(calc(-100% - #{vars.$space-2}));
+  transform: translateY(calc(-100% - #{vars.$space-3})); // oltre il bordo superiore
   border-radius: vars.$radius-sm;
   background-color: vars.$white;
   color: vars.$navy;
   font-weight: vars.$fw-bold;
-  box-shadow: vars.$shadow-md;
+
+  &:focus {
+    transform: translateY(0);
+    outline: 3px solid vars.$orange;
+    outline-offset: 3px;
+    box-shadow: vars.$shadow-md;
+  }
 }
 
-.skip-link:focus,
-.skip-link:focus-visible {
-  transform: translateY(0);
-  outline: 3px solid vars.$orange;
-  outline-offset: 3px;
-}
-
-#main-content {
-  scroll-margin-top: calc(vars.$navbar-height + vars.$space-4);
-}
-
+// -----------------------------------------------------------------------------
+// BARRA
+// -----------------------------------------------------------------------------
 .site-header {
   position: sticky;
   top: 0;
   z-index: vars.$z-sticky;
+  display: flex;
+  align-items: center;
+  min-height: var(--header-height);
   background-color: rgba(vars.$navy, 0.95);
   backdrop-filter: blur(10px);
   border-bottom: 1px solid vars.$gray-700;
-}
 
-.site-header .navbar {
-  display: block;
-}
-
-.site-header .navbar > .container {
-  display: flex;
-  flex-direction: column;
-  align-items: flex-start;
-  justify-content: center;
-  gap: vars.$space-2;
-}
-
-.site-header .site-navigation--desktop { display: none; }
-.site-header .site-navigation--mobile { display: block; width: 100%; }
-.site-header .nav-menu { margin-left: 0; }
-
-.site-header .nav-menu__toggle {
-  display: flex;
-  align-items: center;
-  gap: vars.$space-1;
-  min-height: 44px;
-  padding: vars.$space-1 vars.$space-2;
-  border: 1px solid vars.$gray-700;
-  border-radius: vars.$radius-md;
-  color: vars.$white;
-  font-weight: vars.$fw-semibold;
-  cursor: pointer;
-  list-style: none;
-}
-
-.site-header .nav-menu__toggle::-webkit-details-marker { display: none; }
-.site-header .nav-menu__toggle::marker { content: ''; }
-.site-header .nav-menu__toggle:focus-visible { outline: 2px solid vars.$orange; outline-offset: 4px; }
-.site-header .nav-menu__icon,
-.site-header .nav-menu__icon::before,
-.site-header .nav-menu__icon::after {
-  display: block;
-  width: 18px;
-  height: 2px;
-  border-radius: vars.$radius-full;
-  background: currentColor;
-}
-.site-header .nav-menu__icon { position: relative; }
-.site-header .nav-menu__icon::before,
-.site-header .nav-menu__icon::after { content: ''; position: absolute; left: 0; }
-.site-header .nav-menu__icon::before { top: -6px; }
-.site-header .nav-menu__icon::after { top: 6px; }
-
-.site-header .nav-menu[open] .nav-menu__icon { background: transparent; }
-.site-header .nav-menu[open] .nav-menu__icon::before {
-  top: 0;
-  transform: rotate(45deg);
-}
-.site-header .nav-menu[open] .nav-menu__icon::after {
-  top: 0;
-  transform: rotate(-45deg);
-}
-
-.site-header .site-navigation--mobile .navbar-nav {
-  display: none;
-  flex-direction: column;
-  align-items: stretch;
-  gap: vars.$space-1;
-  width: 100%;
-  list-style: none;
-}
-
-.site-header .nav-menu[open] > .navbar-nav { display: flex; }
-
-.site-header .nav-link {
-  display: block;
-  min-height: 44px;
-  padding: vars.$space-1 0;
-}
-
-.site-header .nav-link:focus-visible,
-.site-header .navbar-brand:focus-visible {
-  outline: 2px solid vars.$orange;
-  outline-offset: 4px;
-}
-
-@include mx.respond-to('lg') {
-  .site-header .navbar > .container {
-    flex-direction: row;
+  &__inner {
+    display: flex;
     align-items: center;
     justify-content: space-between;
+    gap: vars.$space-2;
   }
-  .site-header .site-navigation--mobile { display: none; }
-  .site-header .site-navigation--desktop {
-    display: block;
-    flex: 1 1 auto;
-    min-width: 0;
-    width: auto;
-    margin-left: auto;
-  }
-  .site-header .site-navigation--desktop > .navbar-nav {
-    display: flex;
-    flex-direction: row;
+
+  &__brand {
+    display: inline-flex;
     align-items: center;
-    justify-content: flex-end;
-    width: auto;
+    min-height: 44px;
+    font-family: vars.$font-display;
+    font-weight: vars.$fw-bold;
+    font-size: vars.$fs-xl;
+    color: vars.$white;
+
+    span { color: vars.$orange; }
+  }
+}
+
+// -----------------------------------------------------------------------------
+// NAVIGAZIONE (lista e link condivisi da desktop e mobile)
+// -----------------------------------------------------------------------------
+.site-nav {
+  &--desktop { display: none; }
+
+  @include mx.respond-to('lg') {
+    &--desktop { display: block; }
+    &--mobile { display: none; }
   }
 
-  .site-header .site-navigation--desktop .nav-link {
+  &__list {
+    display: flex;
+    align-items: center;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  &__link {
+    display: block;
+    min-height: 44px;
     padding: vars.$space-1 vars.$space-2;
+    color: vars.$gray-100;
+    font-weight: vars.$fw-medium;
+
+    &:hover,
+    &[aria-current='page'] { color: vars.$orange; }
+  }
+
+  &__link--cta {
+    @include mx.button-variant(vars.$violet, vars.$white, vars.$orange, vars.$navy);
+    border-radius: vars.$radius-full;
+    font-weight: vars.$fw-semibold;
+
+    &[aria-current='page'] {
+      border-color: vars.$white;
+
+      &:not(:hover, :focus-visible) { color: vars.$white; }
+    }
   }
 }
 
-.navbar-brand {
-  display: inline-flex;
-  align-items: center;
-  min-height: 44px;
-  font-family: vars.$font-display;
-  font-weight: vars.$fw-bold;
-  font-size: vars.$fs-xl;
-  color: vars.$white;
+// -----------------------------------------------------------------------------
+// MENU MOBILE (<details>/<summary> nativo, nessun JavaScript)
+// -----------------------------------------------------------------------------
+.nav-menu {
+  &__toggle {
+    display: flex;
+    align-items: center;
+    gap: vars.$space-1;
+    min-height: 44px;
+    padding: vars.$space-1 vars.$space-2;
+    border: 1px solid vars.$border-contrast;
+    border-radius: vars.$radius-md;
+    color: vars.$white;
+    font-weight: vars.$fw-semibold;
+    cursor: pointer;
+    list-style: none;
 
-  span { color: vars.$orange; }
-}
-
-.nav-link {
-  color: vars.$gray-100;
-  font-weight: vars.$fw-medium;
-  transition: color vars.$transition-fast;
-
-  &:hover,
-  &.active,
-  &[aria-current='page'] {
-    color: vars.$orange;
+    &::-webkit-details-marker { display: none; }
   }
-}
 
-// CTA nel menu
-.btn-nav-cta {
-  @include mx.button-variant(vars.$violet, vars.$white, vars.$orange);
-  border-radius: vars.$radius-full;
-  padding: vars.$space-1 vars.$space-3;
-  font-weight: vars.$fw-semibold;
+  // Icona hamburger: tre barre che diventano una X quando il menu è aperto
+  &__icon {
+    position: relative;
 
-  &:hover,
-  &:focus-visible { color: vars.$navy; }
+    &,
+    &::before,
+    &::after {
+      display: block;
+      width: 18px;
+      height: 2px;
+      border-radius: vars.$radius-full;
+      background: currentColor;
+    }
+
+    &::before,
+    &::after { content: ''; position: absolute; left: 0; }
+    &::before { top: -6px; }
+    &::after { top: 6px; }
+  }
+
+  &[open] &__icon {
+    background: transparent;
+
+    &::before { top: 0; transform: rotate(45deg); }
+    &::after { top: 0; transform: rotate(-45deg); }
+  }
+
+  // Il riferimento di posizionamento è .site-header (sticky): il pannello si
+  // sovrappone al contenuto senza cambiare l'altezza della barra.
+  &__panel {
+    position: absolute;
+    top: 100%;
+    right: 0;
+    left: 0;
+    flex-direction: column;
+    align-items: stretch;
+    gap: vars.$space-1;
+    max-height: calc(100vh - var(--header-height));
+    max-height: calc(100dvh - var(--header-height));
+    padding: vars.$space-2 vars.$space-3 vars.$space-3;
+    overflow-y: auto;
+    background-color: vars.$navy;
+    border-block: 1px solid vars.$gray-700;
+    box-shadow: vars.$shadow-lg;
+  }
 }

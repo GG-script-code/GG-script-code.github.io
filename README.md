@@ -29,8 +29,8 @@ The portfolio is organized into five pages:
 The portfolio presents four selected case studies:
 
 - **RiskFlow-Engine** — Regulatory reporting automation, quantitative risk workflows, and data governance.
-- **Agentic-DocExtract** — Applied language models and retrieval techniques for document and reporting workflows.
 - **EpiData-Shield** — Epidemiological data processing and time-dependent SIRD modelling.
+- **Agentic-DocExtract** — Applied language models and retrieval techniques for document and reporting workflows.
 - **Finnova to Prometeia Pipeline** — Data integration, lineage, validation, and reconciliation.
 
 Explore the [complete case studies](https://gg-script-code.github.io/projects.html).

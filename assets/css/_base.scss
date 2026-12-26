@@ -14,8 +14,20 @@
   padding: 0;
 }
 
+:root {
+  // Annulla lo smooth di Bootstrap: l'animazione fissa la destinazione prima del
+  // caricamento dei web font e le ancore si fermerebbero nel punto sbagliato.
+  scroll-behavior: auto;
+
+  --header-height: #{vars.$header-height};
+
+  @include mx.respond-to('lg') { --header-height: #{vars.$header-height-lg}; }
+}
+
 html {
-  scroll-behavior: smooth;
+  // Ancore, skip link e focus da tastiera si fermano sotto la barra sticky
+  scroll-padding-top: calc(var(--header-height) + #{vars.$space-3});
+
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
 }
@@ -68,5 +80,13 @@ img {
   padding-inline: vars.$space-3;
 }
 
-// Utility
-.visually-hidden { @include mx.visually-hidden; }
+// Movimento ridotto: gli stati restano, senza animazioni
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    transition-duration: 0.01ms !important;
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+  }
+}

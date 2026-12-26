@@ -38,48 +38,46 @@
 
     <!-- HEADER / NAVBAR -->
     <header class="site-header">
-        <div class="navbar navbar-dark py-3">
-            <div class="container">
-                <a class="navbar-brand" href="index.html">Giuseppe<span>.</span></a>
-<!--
-  Navigation architecture:
-  Separate desktop and mobile navigation lists are intentionally maintained
-  to support different responsive behaviours without JavaScript.
+        <div class="container site-header__inner">
+            <a class="site-header__brand" href="index.html">Giuseppe<span>.</span></a>
+            <!--
+              Navigation architecture:
+              Separate desktop and mobile navigation lists are intentionally maintained
+              to support different responsive behaviours without JavaScript.
 
-  The desktop navigation must remain permanently visible, while the mobile
-  navigation uses the native HTML <details>/<summary> disclosure mechanism.
+              The desktop navigation must remain permanently visible, while the mobile
+              navigation uses the native HTML <details>/<summary> disclosure mechanism.
 
-  A single list nested inside <details> cannot satisfy both requirements:
-  browsers hide its content whenever <details> is closed, regardless of
-  CSS layout rules.
+              A single list nested inside <details> cannot satisfy both requirements:
+              browsers hide its content whenever <details> is closed, regardless of
+              CSS layout rules.
 
-  This controlled duplication is therefore intentional. Both navigation
-  lists must maintain identical links, order, destinations and current-page
-  indicators. CSS ensures that only the appropriate navigation is displayed
-  at each breakpoint.
--->
-                <nav class="site-navigation site-navigation--desktop" aria-label="Main navigation, desktop">
-                    <ul class="navbar-nav" id="desktop-navigation-links">
-                            <li class="nav-item"><a class="nav-link" href="index.html">Home</a></li>
-                            <li class="nav-item"><a class="nav-link" href="about.html">About</a></li>
-                            <li class="nav-item"><a class="nav-link" href="projects.html">Case Studies</a></li>
-                            <li class="nav-item"><a class="nav-link active" href="cv.html" aria-current="page">CV</a></li>
-                            <li class="nav-item"><a class="nav-link btn-nav-cta" href="contact.html">Contact</a></li>
+              This controlled duplication is therefore intentional. Both navigation
+              lists must maintain identical links, order, destinations and current-page
+              indicators. CSS ensures that only the appropriate navigation is displayed
+              at each breakpoint.
+            -->
+            <nav class="site-nav site-nav--desktop" aria-label="Main navigation, desktop">
+                <ul class="site-nav__list">
+                    <li><a class="site-nav__link" href="index.html">Home</a></li>
+                    <li><a class="site-nav__link" href="about.html">About</a></li>
+                    <li><a class="site-nav__link" href="projects.html">Case Studies</a></li>
+                    <li><a class="site-nav__link" href="cv.html" aria-current="page">CV</a></li>
+                    <li><a class="site-nav__link site-nav__link--cta" href="contact.html">Contact</a></li>
+                </ul>
+            </nav>
+            <nav class="site-nav site-nav--mobile" aria-label="Main navigation, mobile">
+                <details class="nav-menu">
+                    <summary class="nav-menu__toggle"><span class="nav-menu__icon" aria-hidden="true"></span><span class="nav-menu__label">Menu</span></summary>
+                    <ul class="site-nav__list nav-menu__panel">
+                        <li><a class="site-nav__link" href="index.html">Home</a></li>
+                        <li><a class="site-nav__link" href="about.html">About</a></li>
+                        <li><a class="site-nav__link" href="projects.html">Case Studies</a></li>
+                        <li><a class="site-nav__link" href="cv.html" aria-current="page">CV</a></li>
+                        <li><a class="site-nav__link site-nav__link--cta" href="contact.html">Contact</a></li>
                     </ul>
-                </nav>
-                <nav class="site-navigation site-navigation--mobile" aria-label="Main navigation, mobile">
-                    <details class="nav-menu">
-                        <summary class="nav-menu__toggle" aria-controls="mobile-navigation-links"><span class="nav-menu__icon" aria-hidden="true"></span><span class="nav-menu__label">Menu</span></summary>
-                    <ul class="navbar-nav" id="mobile-navigation-links">
-                            <li class="nav-item"><a class="nav-link" href="index.html">Home</a></li>
-                            <li class="nav-item"><a class="nav-link" href="about.html">About</a></li>
-                            <li class="nav-item"><a class="nav-link" href="projects.html">Case Studies</a></li>
-                            <li class="nav-item"><a class="nav-link active" href="cv.html" aria-current="page">CV</a></li>
-                            <li class="nav-item"><a class="nav-link btn-nav-cta" href="contact.html">Contact</a></li>
-                    </ul>
-                    </details>
-                </nav>
-            </div>
+                </details>
+            </nav>
         </div>
     </header>
 
@@ -92,8 +90,8 @@
                 <p>IRRBB, liquidity risk, regulatory data governance, and applied AI</p>
                 
                 <!-- Download PDF Button -->
-                <a href="CV_Giuseppe_Gerardi.pdf" download class="btn-cta mt-4 cv-download">
-                    <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" class="bi bi-download cv-download__icon" viewBox="0 0 16 16">
+                <a href="CV_Giuseppe_Gerardi.pdf" download class="cv-download mt-4">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="currentColor" class="cv-download__icon" aria-hidden="true" viewBox="0 0 16 16">
                         <path d="M.5 9.9a.5.5 0 0 1 .5.5v2.5a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1v-2.5a.5.5 0 0 1 1 0v2.5a2 2 0 0 1-2 2H2a2 2 0 0 1-2-2v-2.5a.5.5 0 0 1 .5-.5z"/>
                         <path d="M7.646 11.854a.5.5 0 0 0 .708 0l3-3a.5.5 0 0 0-.708-.708L8.5 10.293V1.5a.5.5 0 0 0-1 0v8.793L5.354 8.146a.5.5 0 1 0-.708.708l3 3z"/>
                     </svg>
@@ -129,14 +127,12 @@
                             <span class="cv-date">2018</span>
                             <h3>MSc in Data Science for Economics, Business and Finance</h3>
                             <p>University of Milan</p>
-                            <p>Credential title also recorded as “2nd Level Master in Data Science”.</p>
                             <p><em>Focus: Machine Learning and Data Mining, Computational Statistics, Financial Data Science, AI and Expert Systems, Social Network and Sentiment Analysis.</em></p>
                         </div>
                         <div class="cv-item">
-                            <span class="cv-date">2011 – 2013; qualification year 2013</span>
+                            <span class="cv-date">2011 – 2013</span>
                             <h3>MSc in Business Administration and Management</h3>
                             <p>Roma Tre University | Final grade: 102/110</p>
-                            <p>Alternate title recorded: “Master’s Degree in Economics &amp; Management”.</p>
                         </div>
                         <div class="cv-item">
                             <span class="cv-date">2011</span>
@@ -148,8 +144,8 @@
                         <h2 class="cv-section-title">Languages</h2>
                         <ul class="cv-languages">
                             <li><strong class="cv-languages__label">Italian:</strong> Native</li>
-                            <li><strong class="cv-languages__label">English:</strong> C1 (Professional; also described as Fluent)</li>
-                            <li><strong class="cv-languages__label">French:</strong> B1 (working environment, Geneva; also described as working proficiency, B1/B2)</li>
+                            <li><strong class="cv-languages__label">English:</strong> C1 (professional)</li>
+                            <li><strong class="cv-languages__label">French:</strong> B1 (working environment, Geneva)</li>
                         </ul>
                     </div>
 
@@ -167,13 +163,15 @@
                             <span class="cv-date">Jan 2023 – Present</span><h3>Senior Risk Manager</h3><h4>Intesa Sanpaolo Wealth Management Suisse | Geneva, Switzerland</h4>
                             <p><strong>Risk models:</strong> Owner of 3+ quantitative risk models covering IRRBB, LCR, NSFR, parametric VaR, Stressed VaR, IRC, Expected Shortfall, and stochastic scenario analysis; responsible for theoretical design, data modelling, technical implementation, and quarterly backtesting.</p>
                             <p><strong>Internal control and compliance:</strong> Lead assessor of the Internal Control System across market risk and banking book processes; identified and closed regulatory control gaps under FINMA Circular 2017/1, Basel III, and EBA IRRBB Guidelines, maintaining alignment with FINMA and ECB developments.</p>
-                            <p><strong>Data governance and engineering:</strong> Redesigned PostgreSQL data lineage for FINMA 08/2024 reporting, enabling automatic reconciliation of Finnova front-office positions with regulatory aggregates at an error tolerance below 0.01%. Owned integration from Finnova into Prometeia ERMAS and second-level controls over regulatory data flows.</p>
+                            <p><strong>Data governance and engineering:</strong> Redesigned PostgreSQL data lineage for FINMA 08/2024 reporting, enabling automatic reconciliation of Finnova front-office positions with regulatory aggregates at an error tolerance below 0.01%. Owned integration from Finnova into Prometeia ERMAS and second-level controls over regulatory data flows; the validation framework reduced feed anomalies and supported FINMA reporting reliability.</p>
                             <p><strong>Reporting automation:</strong> Migrated the regulatory reporting cycle for stress testing, IRRBB, and LCR/NSFR from manual Excel/VBA to Python, R, and SQL pipelines, reducing processing time from several days to a few hours and freeing analytical capacity for forward-looking scenario work.</p>
-                            <p><strong>Tools and documentation:</strong> Built interactive simulation and analytical tools with Python and R Shiny via Posit Connect, internal workflow and monitoring tools, and structured regulatory documentation pipelines. These tools enabled scenario analysis of interest-rate and liquidity shocks and supported faster, data-driven decisions. Structured workflows reduced drafting friction, ensured full terminological consistency, and elevated the quality and reliability of regulatory submissions. Internal web tools connected risk management and data flows; standardised data models reduced follow-ups and supported collaboration and data governance. The validation framework reduced feed anomalies and supported FINMA reporting reliability. The Incident Management Tool was adopted by more than 300 employees. LangChain-assisted generation of regulatory narrative commentary was also used.</p>
+                            <p><strong>Risk analysis tools:</strong> Built interactive simulation and analytical tools in Python and R Shiny, deployed via Posit Connect, enabling scenario analysis of interest-rate and liquidity shocks and supporting faster, data-driven decisions.</p>
+                            <p><strong>Workflow and monitoring tools:</strong> Developed internal web tools connecting risk management and data flows, including an Incident Management Tool adopted by more than 300 employees; standardised data models reduced follow-ups and supported collaboration and data governance.</p>
+                            <p><strong>Regulatory documentation:</strong> Structured the documentation workflow, reducing drafting friction, ensuring full terminological consistency, and improving the quality and reliability of regulatory submissions; also used LangChain to assist in generating regulatory narrative commentary.</p>
                         </div>
                         <div class="cv-item">
                             <span class="cv-date">May 2021 – Dec 2022</span><h3>Data Scientist</h3><h4>Città Metropolitana di Milano | Milan, Italy</h4>
-                            <p>Replaced 10+ manual Excel workflows with Python ETL pipelines using Pandas and SQLAlchemy, shifting reporting from monthly to weekly. Developed three BI models and interactive Python/Tableau dashboards adopted by the Metropolitan Council for budget and planning decisions. Designed a data-quality framework for variable Open Data sources, supporting reliable statistical aggregates in official reports. The same automation methodology was subsequently applied to regulatory reporting at REYL.</p>
+                            <p>Replaced 10+ manual Excel workflows with Python ETL pipelines using Pandas and SQLAlchemy, shifting reporting from monthly to weekly. Developed three BI models and interactive Python/Tableau dashboards adopted by the Metropolitan Council for budget and planning decisions. Designed a data-quality framework for variable Open Data sources, supporting reliable statistical aggregates in official reports.</p>
                         </div>
                         <div class="cv-item">
                             <span class="cv-date">Oct 2019 – Apr 2021</span><h3>Data Manager &amp; Quantitative Analyst</h3><h4>University of Milan | Milan, Italy</h4>

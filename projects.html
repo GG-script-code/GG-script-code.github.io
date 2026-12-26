@@ -37,48 +37,46 @@
 
     <!-- HEADER / NAVBAR -->
     <header class="site-header">
-        <div class="navbar navbar-dark py-3">
-            <div class="container">
-                <a class="navbar-brand" href="index.html">Giuseppe<span>.</span></a>
-<!--
-  Navigation architecture:
-  Separate desktop and mobile navigation lists are intentionally maintained
-  to support different responsive behaviours without JavaScript.
+        <div class="container site-header__inner">
+            <a class="site-header__brand" href="index.html">Giuseppe<span>.</span></a>
+            <!--
+              Navigation architecture:
+              Separate desktop and mobile navigation lists are intentionally maintained
+              to support different responsive behaviours without JavaScript.
 
-  The desktop navigation must remain permanently visible, while the mobile
-  navigation uses the native HTML <details>/<summary> disclosure mechanism.
+              The desktop navigation must remain permanently visible, while the mobile
+              navigation uses the native HTML <details>/<summary> disclosure mechanism.
 
-  A single list nested inside <details> cannot satisfy both requirements:
-  browsers hide its content whenever <details> is closed, regardless of
-  CSS layout rules.
+              A single list nested inside <details> cannot satisfy both requirements:
+              browsers hide its content whenever <details> is closed, regardless of
+              CSS layout rules.
 
-  This controlled duplication is therefore intentional. Both navigation
-  lists must maintain identical links, order, destinations and current-page
-  indicators. CSS ensures that only the appropriate navigation is displayed
-  at each breakpoint.
--->
-                <nav class="site-navigation site-navigation--desktop" aria-label="Main navigation, desktop">
-                    <ul class="navbar-nav" id="desktop-navigation-links">
-                            <li class="nav-item"><a class="nav-link" href="index.html">Home</a></li>
-                            <li class="nav-item"><a class="nav-link" href="about.html">About</a></li>
-                            <li class="nav-item"><a class="nav-link active" href="projects.html" aria-current="page">Case Studies</a></li>
-                            <li class="nav-item"><a class="nav-link" href="cv.html">CV</a></li>
-                            <li class="nav-item"><a class="nav-link btn-nav-cta" href="contact.html">Contact</a></li>
+              This controlled duplication is therefore intentional. Both navigation
+              lists must maintain identical links, order, destinations and current-page
+              indicators. CSS ensures that only the appropriate navigation is displayed
+              at each breakpoint.
+            -->
+            <nav class="site-nav site-nav--desktop" aria-label="Main navigation, desktop">
+                <ul class="site-nav__list">
+                    <li><a class="site-nav__link" href="index.html">Home</a></li>
+                    <li><a class="site-nav__link" href="about.html">About</a></li>
+                    <li><a class="site-nav__link" href="projects.html" aria-current="page">Case Studies</a></li>
+                    <li><a class="site-nav__link" href="cv.html">CV</a></li>
+                    <li><a class="site-nav__link site-nav__link--cta" href="contact.html">Contact</a></li>
+                </ul>
+            </nav>
+            <nav class="site-nav site-nav--mobile" aria-label="Main navigation, mobile">
+                <details class="nav-menu">
+                    <summary class="nav-menu__toggle"><span class="nav-menu__icon" aria-hidden="true"></span><span class="nav-menu__label">Menu</span></summary>
+                    <ul class="site-nav__list nav-menu__panel">
+                        <li><a class="site-nav__link" href="index.html">Home</a></li>
+                        <li><a class="site-nav__link" href="about.html">About</a></li>
+                        <li><a class="site-nav__link" href="projects.html" aria-current="page">Case Studies</a></li>
+                        <li><a class="site-nav__link" href="cv.html">CV</a></li>
+                        <li><a class="site-nav__link site-nav__link--cta" href="contact.html">Contact</a></li>
                     </ul>
-                </nav>
-                <nav class="site-navigation site-navigation--mobile" aria-label="Main navigation, mobile">
-                    <details class="nav-menu">
-                        <summary class="nav-menu__toggle" aria-controls="mobile-navigation-links"><span class="nav-menu__icon" aria-hidden="true"></span><span class="nav-menu__label">Menu</span></summary>
-                    <ul class="navbar-nav" id="mobile-navigation-links">
-                            <li class="nav-item"><a class="nav-link" href="index.html">Home</a></li>
-                            <li class="nav-item"><a class="nav-link" href="about.html">About</a></li>
-                            <li class="nav-item"><a class="nav-link active" href="projects.html" aria-current="page">Case Studies</a></li>
-                            <li class="nav-item"><a class="nav-link" href="cv.html">CV</a></li>
-                            <li class="nav-item"><a class="nav-link btn-nav-cta" href="contact.html">Contact</a></li>
-                    </ul>
-                    </details>
-                </nav>
-            </div>
+                </details>
+            </nav>
         </div>
     </header>
 
@@ -96,30 +94,6 @@
             <div class="container">
                 
                 <!-- CASE STUDY 1 -->
-                <article class="case-study" id="epidata-shield">
-                    <div class="case-study__header">
-                        <h2>EpiData-Shield</h2>
-                        <span class="tech-badge">Python / HPC / SIRD</span>
-                    </div>
-                    
-                    <div class="case-study__body">
-                        <div class="case-box">
-                            <h3>The Challenge</h3>
-                            <p>During the COVID-Pro project, epidemiological data came from heterogeneous regional sources with inconsistent formats. These inconsistencies and duplicates could introduce statistical bias into reported aggregates.</p>
-                        </div>
-                        <div class="case-box">
-                            <h3>The Architecture</h3>
-                            <p>I developed a Python ETL pipeline for data validation and used the INDACO HPC infrastructure to process large datasets. The work included a <strong>time-dependent SIRD model</strong> for analysing viral spread.</p>
-                        </div>
-                    </div>
-
-                    <div class="case-study__result-box">
-                        <h3>Key Result</h3>
-                        <p>The work contributed to a peer-reviewed publication in the International Journal of Environmental Research and Public Health (IJERPH, Impact Factor 4.6). Validation protocols reduced anomalous data and supported reproducibility.</p>
-                    </div>
-                </article>
-
-                <!-- CASE STUDY 2 -->
                 <article class="case-study" id="riskflow-engine">
                     <div class="case-study__header">
                         <h2>RiskFlow-Engine</h2>
@@ -140,6 +114,30 @@
                     <div class="case-study__result-box">
                         <h3>Key Result</h3>
                         <p>Automating the full regulatory reporting cycle reduced processing time from several days to a few hours and released analytical capacity for forward-looking scenario work. The internal tool was adopted by more than 300 employees, and incident follow-up time fell from days to 30 minutes.</p>
+                    </div>
+                </article>
+
+                <!-- CASE STUDY 2 -->
+                <article class="case-study" id="epidata-shield">
+                    <div class="case-study__header">
+                        <h2>EpiData-Shield</h2>
+                        <span class="tech-badge">Python / HPC / SIRD</span>
+                    </div>
+                    
+                    <div class="case-study__body">
+                        <div class="case-box">
+                            <h3>The Challenge</h3>
+                            <p>During the COVID-Pro project, epidemiological data came from heterogeneous regional sources with inconsistent formats. These inconsistencies and duplicates could introduce statistical bias into reported aggregates.</p>
+                        </div>
+                        <div class="case-box">
+                            <h3>The Architecture</h3>
+                            <p>I developed a Python ETL pipeline for data validation and used the INDACO HPC infrastructure to process large datasets. The work included a <strong>time-dependent SIRD model</strong> for analysing viral spread.</p>
+                        </div>
+                    </div>
+
+                    <div class="case-study__result-box">
+                        <h3>Key Result</h3>
+                        <p>The work contributed to a peer-reviewed publication in the International Journal of Environmental Research and Public Health (IJERPH, Impact Factor 4.6). Validation protocols reduced anomalous data and supported reproducibility.</p>
                     </div>
                 </article>
 

@@ -28,6 +28,7 @@ $gray-700:    #2D3748 !default; // Bordi, divisori
 // COLORS — Semantic
 // -----------------------------------------------------------------------------
 $success:     #38A169 !default;
+$success-text: #38A56B !default; // Testo verde: AA sul pannello risultato (4.64:1)
 $warning:     #D69E2E !default;
 $error:       #E53E3E !default;
 $info:        #3182CE !default;
@@ -38,7 +39,7 @@ $info:        #3182CE !default;
 $font-display: 'Poppins', system-ui, -apple-system, sans-serif !default;
 $font-body:    'Inter', system-ui, -apple-system, sans-serif !default;
 
-// Scala tipografica (fluid, basata su clamp)
+// Scala tipografica (valori fissi in rem; gli adattamenti sono nei componenti)
 $fs-xs:   0.75rem  !default; // 12px
 $fs-sm:   0.875rem !default; // 14px
 $fs-base: 1rem     !default; // 16px
@@ -77,6 +78,7 @@ $space-8:  8rem    !default; // 128px
 // BREAKPOINTS — Map (per uso con mixin)
 // -----------------------------------------------------------------------------
 $breakpoints: (
+  'xs': 400px,
   'sm': 576px,
   'md': 768px,
   'lg': 992px,
@@ -119,4 +121,8 @@ $z-tooltip:  1070 !default;
 // LAYOUT
 // -----------------------------------------------------------------------------
 $container-max: 1200px !default;
-$navbar-height: 72px   !default;
+
+// Altezza reale della barra sticky, bordo incluso. In rem per seguire lo zoom
+// del testo. Da usare tramite la custom property --header-height (_base.scss).
+$header-height:    4rem !default; // 64px, menu mobile
+$header-height-lg: 5rem !default; // 80px, navigazione desktop (da 'lg')
